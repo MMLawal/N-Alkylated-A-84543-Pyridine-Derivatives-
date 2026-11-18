@@ -1,0 +1,3693 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211c$)
+                          ($2025-11-21 10:33:24 +0100$)
+                                                                         
+                                  - NO-DMRG VERSION -                    
+                                                                         
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Zen SINGLE_THREADED
+        Core in use  :  Zen
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Mon Nov 16 03:43:45 2026
+  * Host name:     gpua007.delta.ncsa.illinois.edu
+  * Process ID:    414688
+  * Working dir.:  /u/mlawal/testingorca
+  ***********************************
+
+
+Information: The global flag for NMR shieldings has been found
+             ==>> will calculate the shieldings for all atoms in the system
+
+Warning: RI is on but no J-basis has been assigned. Assigning Def2/J (nothing to worry about!)
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: 6-31+G(d)
+   H-He, Li-Ne : W. J. Hehre, R. Ditchfield and J.A. Pople, J. Chem. Phys. 56, 2257 (1972).
+                 Note: He and Ne are unpublished basis sets taken from the Gaussian program.
+                 Note: Li and B from J. D. Dill and J. A. Pople, J. Chem. Phys. 62, 2921 (1975).
+   Na - Ar     : M. M. Francl, W. J. Pietro, W. J. Hehre, J. S. Binkley, M. S. Gordon, 
+                 D. J. DeFrees and J. A. Pople, J. Chem. Phys. 77, 3654 (1982).
+   K - Zn      : V. A. Rassolov, J. A. Pople, M. A. Ratner, and T. L. Windus, J. Chem. Phys. 109, 1223 (1998).
+   Additional Pol./Diff. from the 6-311G equivalent.
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   H-Rn: F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+   Fr-Lr: K. Eichkorn, F. Weigend, O. Treutler, R. Ahlrichs; Theor. Chem. Acc. 97, 119 (1997).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = c5_nmr.inp
+|  1> # File Generated with Avogadro
+|  2> # C16H27N2O | NMR
+|  3> #
+|  4> !B3LYP 6-31+G(d) NMR CPCM(CH2Cl2)
+|  5> * xyz 1 1
+|  6>     N    110.181537  141.121499  168.035254
+|  7>     C    110.034738  142.227910  168.806722
+|  8>     C    110.851676  143.327406  168.596609
+|  9>     C    111.826322  143.304835  167.597699
+| 10>     C    111.965779  142.150022  166.806295
+| 11>     C    111.109931  141.064897  167.062053
+| 12>     C    109.313772  139.928958  168.304378
+| 13>     C    109.785370  139.110904  169.514315
+| 14>     C    111.158945  138.444339  169.353378
+| 15>     C    111.538182  137.570222  170.560209
+| 16>     C    112.908408  136.900191  170.403640
+| 17>     O    112.838845  141.967757  165.816041
+| 18>     C    113.772698  143.031555  165.470253
+| 19>     C    114.629098  142.545212  164.302866
+| 20>     C    113.849349  142.382675  162.987941
+| 21>     N    115.636066  143.567549  164.004459
+| 22>     C    114.947857  142.541680  161.924667
+| 23>     C    115.905058  143.580524  162.542265
+| 24>     C    116.836947  143.528041  164.830637
+| 25>     H    109.260705  142.194456  169.563439
+| 26>     H    110.719156  144.208057  169.216403
+| 27>     H    109.316154  139.327690  167.391904
+| 28>     H    108.300360  140.311529  168.453799
+| 29>     H    109.017566  138.341360  169.672026
+| 30>     H    109.770695  139.742956  170.413019
+| 31>     H    111.937320  139.209170  169.210894
+| 32>     H    111.159322  137.823584  168.444150
+| 33>     H    110.766850  136.800646  170.703970
+| 34>     H    111.531618  138.187395  171.470028
+| 35>     H    112.935155  136.247759  169.521730
+| 36>     H    113.145672  136.284474  171.278148
+| 37>     H    113.707815  137.644549  170.295515
+| 38>     H    114.382696  143.251246  166.354047
+| 39>     H    113.209466  143.925724  165.178950
+| 40>     H    115.088858  141.578093  164.588792
+| 41>     H    113.104985  143.185515  162.894841
+| 42>     H    113.322919  141.425162  162.927345
+| 43>     H    114.554487  142.853949  160.952296
+| 44>     H    115.466285  141.586424  161.778053
+| 45>     H    116.954361  143.324843  162.339638
+| 46>     H    115.730090  144.588517  162.145329
+| 47>     H    116.579931  143.595872  165.893959
+| 48>     H    117.472033  144.388142  164.596450
+| 49>     H    117.430828  142.606067  164.678596
+| 50>     H    111.176792  140.154687  166.478766
+| 51>     H    112.458247  144.170716  167.437105
+| 52> *
+| 53> 
+| 54> 
+| 55> 
+| 56> 
+| 57>                          ****END OF INPUT****
+================================================================================
+
+                       ****************************
+                       * Single Point Calculation *
+                       ****************************
+
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  N    110.181537  141.121499  168.035254
+  C    110.034738  142.227910  168.806722
+  C    110.851676  143.327406  168.596609
+  C    111.826322  143.304835  167.597699
+  C    111.965779  142.150022  166.806295
+  C    111.109931  141.064897  167.062053
+  C    109.313772  139.928958  168.304378
+  C    109.785370  139.110904  169.514315
+  C    111.158945  138.444339  169.353378
+  C    111.538182  137.570222  170.560209
+  C    112.908408  136.900191  170.403640
+  O    112.838845  141.967757  165.816041
+  C    113.772698  143.031555  165.470253
+  C    114.629098  142.545212  164.302866
+  C    113.849349  142.382675  162.987941
+  N    115.636066  143.567549  164.004459
+  C    114.947857  142.541680  161.924667
+  C    115.905058  143.580524  162.542265
+  C    116.836947  143.528041  164.830637
+  H    109.260705  142.194456  169.563439
+  H    110.719156  144.208057  169.216403
+  H    109.316154  139.327690  167.391904
+  H    108.300360  140.311529  168.453799
+  H    109.017566  138.341360  169.672026
+  H    109.770695  139.742956  170.413019
+  H    111.937320  139.209170  169.210894
+  H    111.159322  137.823584  168.444150
+  H    110.766850  136.800646  170.703970
+  H    111.531618  138.187395  171.470028
+  H    112.935155  136.247759  169.521730
+  H    113.145672  136.284474  171.278148
+  H    113.707815  137.644549  170.295515
+  H    114.382696  143.251246  166.354047
+  H    113.209466  143.925724  165.178950
+  H    115.088858  141.578093  164.588792
+  H    113.104985  143.185515  162.894841
+  H    113.322919  141.425162  162.927345
+  H    114.554487  142.853949  160.952296
+  H    115.466285  141.586424  161.778053
+  H    116.954361  143.324843  162.339638
+  H    115.730090  144.588517  162.145329
+  H    116.579931  143.595872  165.893959
+  H    117.472033  144.388142  164.596450
+  H    117.430828  142.606067  164.678596
+  H    111.176792  140.154687  166.478766
+  H    112.458247  144.170716  167.437105
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB      ZA    FRAG     MASS         X           Y           Z
+   0 N     7.0000    0    14.007  208.212930  266.680985  317.540611
+   1 C     6.0000    0    12.011  207.935520  268.771798  318.998474
+   2 C     6.0000    0    12.011  209.479309  270.849545  318.601418
+   3 C     6.0000    0    12.011  211.321123  270.806892  316.713752
+   4 C     6.0000    0    12.011  211.584659  268.624612  315.218215
+   5 C     6.0000    0    12.011  209.967340  266.574022  315.701528
+   6 C     6.0000    0    12.011  206.573092  264.427409  318.049182
+   7 C     6.0000    0    12.011  207.464283  262.881511  320.335631
+   8 C     6.0000    0    12.011  210.059963  261.621886  320.031504
+   9 C     6.0000    0    12.011  210.776617  259.970044  322.312084
+  10 C     6.0000    0    12.011  213.365969  258.703869  322.016212
+  11 O     8.0000    0    15.999  213.234514  268.280181  313.346906
+  12 C     6.0000    0    12.011  214.999241  270.290467  312.693461
+  13 C     6.0000    0    12.011  216.617602  269.371412  310.487420
+  14 C     6.0000    0    12.011  215.144090  269.064262  308.002572
+  15 N     7.0000    0    14.007  218.520496  271.303349  309.923512
+  16 C     6.0000    0    12.011  217.219969  269.364738  305.993275
+  17 C     6.0000    0    12.011  219.028817  271.327869  307.160366
+  18 C     6.0000    0    12.011  220.789832  271.228690  311.484762
+  19 H     1.0000    0     1.008  206.472810  268.708580  320.428462
+  20 H     1.0000    0     1.008  209.228883  272.513734  319.772659
+  21 H     1.0000    0     1.008  206.577593  263.291177  316.324856
+  22 H     1.0000    0     1.008  204.658021  265.150363  318.331546
+  23 H     1.0000    0     1.008  206.013344  261.427283  320.633662
+  24 H     1.0000    0     1.008  207.436551  264.075916  322.033936
+  25 H     1.0000    0     1.008  211.530879  263.067207  319.762249
+  26 H     1.0000    0     1.008  210.060676  260.448829  318.313312
+  27 H     1.0000    0     1.008  209.319011  258.515756  322.583753
+  28 H     1.0000    0     1.008  210.764213  261.136332  324.031393
+  29 H     1.0000    0     1.008  213.416514  257.470951  320.349643
+  30 H     1.0000    0     1.008  213.814333  257.540332  323.668792
+  31 H     1.0000    0     1.008  214.876630  260.110501  321.811885
+  32 H     1.0000    0     1.008  216.151970  270.705623  314.363590
+  33 H     1.0000    0     1.008  213.934887  271.980202  312.142979
+  34 H     1.0000    0     1.008  217.486423  267.543822  311.027742
+  35 H     1.0000    0     1.008  213.737446  270.581410  307.826638
+  36 H     1.0000    0     1.008  214.149282  267.254825  307.888062
+  37 H     1.0000    0     1.008  216.476608  269.954841  304.155760
+  38 H     1.0000    0     1.008  218.199656  267.559566  305.716215
+  39 H     1.0000    0     1.008  221.011712  270.844701  306.777456
+  40 H     1.0000    0     1.008  218.698176  273.232699  306.410266
+  41 H     1.0000    0     1.008  220.304142  271.356872  313.494150
+  42 H     1.0000    0     1.008  221.989971  272.854045  311.042213
+  43 H     1.0000    0     1.008  221.912105  269.486412  311.197447
+  44 H     1.0000    0     1.008  210.093689  264.853975  314.599275
+  45 H     1.0000    0     1.008  212.515288  272.443170  316.410273
+
+--------------------------------
+INTERNAL COORDINATES (ANGSTROEM)
+--------------------------------
+ N      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     1.356782267848     0.00000000     0.00000000
+ C      2   1   0     1.385794581686   119.80183301     0.00000000
+ C      3   2   1     1.395802802496   120.48498493   359.92078375
+ C      4   3   2     1.406897868018   119.01608063     0.08261290
+ C      1   2   3     1.346194410938   121.32966639     0.00000000
+ C      1   2   3     1.499199072599   118.94488105   178.29451339
+ C      7   1   2     1.534784859350   112.80801061   282.01807723
+ C      8   7   1     1.535225683025   115.06836208   295.20377141
+ C      9   8   7     1.537641796524   112.65691746   183.53231520
+ C     10   9   8     1.533288845521   112.87245713   179.90725129
+ O      5   4   3     1.332691920549   126.52503123   179.85307153
+ C     12   5   4     1.457160578439   119.75728603     0.15772012
+ C     13  12   5     1.527331948667   107.95428900   180.55845849
+ C     14  13  12     1.537353093793   113.76677716    68.18744657
+ N     14  13  12     1.465675350220   108.58659978   183.91269930
+ C     15  14  13     1.537060185928   102.60614810   154.86618306
+ C     16  14  13     1.486787254561   109.30614273   213.61243501
+ C     16  14  13     1.458165335587   115.56637118    83.26984977
+ H      2   1   3     1.082989784483   116.70765584   179.62495366
+ H      3   2   1     1.085012597455   119.03585792   179.59934048
+ H      7   1   2     1.092766069396   106.64983146   159.45048896
+ H      7   1   2     1.093476605614   106.41935573    44.36576885
+ H      8   7   1     1.098450595099   105.77248097   174.01370132
+ H      8   7   1     1.098805699815   109.51657419    60.14555648
+ H      9   8   7     1.100516146834   110.15962369    61.84786560
+ H      9   8   7     1.100923461526   109.37169527   305.06862308
+ H     10   9   8     1.099030253961   109.12535724    57.86090801
+ H     10   9   8     1.099416304584   109.20269892   302.05519292
+ H     11  10   9     1.097336851078   111.32544801   299.92119638
+ H     11  10   9     1.095520822189   110.95489979   180.13362124
+ H     11  10   9     1.097639011441   111.38053318    60.31433886
+ H     13  12   5     1.096108356834   108.15796799    59.66455284
+ H     13  12   5     1.096186993261   109.22518273   300.34573251
+ H     14  13  12     1.108355581588   108.25611616   305.83907081
+ H     15  14  13     1.098770876978   109.80539703    37.36986030
+ H     15  14  13     1.094363543474   112.57220365   277.03433988
+ H     17  15  14     1.094420964210   112.78351716   203.10879226
+ H     17  15  14     1.096712032266   109.88972182    83.26779339
+ H     18  16  14     1.098848151793   110.61476727   241.98565778
+ H     18  16  14     1.097370437532   109.56656604   123.75284458
+ H     19  16  14     1.096043769428   110.78585631   303.75434671
+ H     19  16  14     1.094509711499   109.59348355   185.71641410
+ H     19  16  14     1.107179824833   112.73717939    65.03411381
+ H      6   1   2     1.083132661215   117.85362413   180.12825055
+ H      4   3   2     1.083913993185   120.01369835   179.73272058
+
+---------------------------
+INTERNAL COORDINATES (A.U.)
+---------------------------
+ N      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     2.563946909593     0.00000000     0.00000000
+ C      2   1   0     2.618772237258   119.80183301     0.00000000
+ C      3   2   1     2.637685033678   120.48498493   359.92078375
+ C      4   3   2     2.658651668952   119.01608063     0.08261290
+ C      1   2   3     2.543938759688   121.32966639     0.00000000
+ C      1   2   3     2.833075667441   118.94488105   178.29451339
+ C      7   1   2     2.900323058660   112.80801061   282.01807723
+ C      8   7   1     2.901156094679   115.06836208   295.20377141
+ C      9   8   7     2.905721887502   112.65691746   183.53231520
+ C     10   9   8     2.897496002230   112.87245713   179.90725129
+ O      5   4   3     2.518422750727   126.52503123   179.85307153
+ C     12   5   4     2.753634426396   119.75728603     0.15772012
+ C     13  12   5     2.886239098568   107.95428900   180.55845849
+ C     14  13  12     2.905176318405   113.76677716    68.18744657
+ N     14  13  12     2.769725013155   108.58659978   183.91269930
+ C     15  14  13     2.904622802758   102.60614810   154.86618306
+ C     16  14  13     2.809620730525   109.30614273   213.61243501
+ C     16  14  13     2.755533142238   115.56637118    83.26984977
+ H      2   1   3     2.046554098507   116.70765584   179.62495366
+ H      3   2   1     2.050376661045   119.03585792   179.59934048
+ H      7   1   2     2.065028599601   106.64983146   159.45048896
+ H      7   1   2     2.066371318461   106.41935573    44.36576885
+ H      8   7   1     2.075770796380   105.77248097   174.01370132
+ H      8   7   1     2.076441847041   109.51657419    60.14555648
+ H      9   8   7     2.079674123474   110.15962369    61.84786560
+ H      9   8   7     2.080443836692   109.37169527   305.06862308
+ H     10   9   8     2.076866192880   109.12535724    57.86090801
+ H     10   9   8     2.077595722832   109.20269892   302.05519292
+ H     11  10   9     2.073666125196   111.32544801   299.92119638
+ H     11  10   9     2.070234327945   110.95489979   180.13362124
+ H     11  10   9     2.074237125532   111.38053318    60.31433886
+ H     13  12   5     2.071344607518   108.15796799    59.66455284
+ H     13  12   5     2.071493208829   109.22518273   300.34573251
+ H     14  13  12     2.094488508204   108.25611616   305.83907081
+ H     15  14  13     2.076376041418   109.80539703    37.36986030
+ H     15  14  13     2.068047388114   112.57220365   277.03433988
+ H     17  15  14     2.068155897579   112.78351716   203.10879226
+ H     17  15  14     2.072485388758   109.88972182    83.26779339
+ H     18  16  14     2.076522069654   110.61476727   241.98565778
+ H     18  16  14     2.073729594397   109.56656604   123.75284458
+ H     19  16  14     2.071222555009   110.78585631   303.75434671
+ H     19  16  14     2.068323605651   109.59348355   185.71641410
+ H     19  16  14     2.092266649938   112.73717939    65.03411381
+ H      6   1   2     2.046824096401   117.85362413   180.12825055
+ H      4   3   2     2.048300599844   120.01369835   179.73272058
+
+---------------------
+BASIS SET INFORMATION
+---------------------
+There are 4 groups of distinct atoms
+
+ Group   1 Type N   : 11s5p1d contracted to 4s3p1d pattern {6311/311/1}
+ Group   2 Type C   : 11s5p1d contracted to 4s3p1d pattern {6311/311/1}
+ Group   3 Type O   : 11s5p1d contracted to 4s3p1d pattern {6311/311/1}
+ Group   4 Type H   : 4s contracted to 2s pattern {31}
+
+Atom   0N    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2C    basis set group =>   2
+Atom   3C    basis set group =>   2
+Atom   4C    basis set group =>   2
+Atom   5C    basis set group =>   2
+Atom   6C    basis set group =>   2
+Atom   7C    basis set group =>   2
+Atom   8C    basis set group =>   2
+Atom   9C    basis set group =>   2
+Atom  10C    basis set group =>   2
+Atom  11O    basis set group =>   3
+Atom  12C    basis set group =>   2
+Atom  13C    basis set group =>   2
+Atom  14C    basis set group =>   2
+Atom  15N    basis set group =>   1
+Atom  16C    basis set group =>   2
+Atom  17C    basis set group =>   2
+Atom  18C    basis set group =>   2
+Atom  19H    basis set group =>   4
+Atom  20H    basis set group =>   4
+Atom  21H    basis set group =>   4
+Atom  22H    basis set group =>   4
+Atom  23H    basis set group =>   4
+Atom  24H    basis set group =>   4
+Atom  25H    basis set group =>   4
+Atom  26H    basis set group =>   4
+Atom  27H    basis set group =>   4
+Atom  28H    basis set group =>   4
+Atom  29H    basis set group =>   4
+Atom  30H    basis set group =>   4
+Atom  31H    basis set group =>   4
+Atom  32H    basis set group =>   4
+Atom  33H    basis set group =>   4
+Atom  34H    basis set group =>   4
+Atom  35H    basis set group =>   4
+Atom  36H    basis set group =>   4
+Atom  37H    basis set group =>   4
+Atom  38H    basis set group =>   4
+Atom  39H    basis set group =>   4
+Atom  40H    basis set group =>   4
+Atom  41H    basis set group =>   4
+Atom  42H    basis set group =>   4
+Atom  43H    basis set group =>   4
+Atom  44H    basis set group =>   4
+Atom  45H    basis set group =>   4
+---------------------------------
+AUXILIARY/J BASIS SET INFORMATION
+---------------------------------
+There are 4 groups of distinct atoms
+
+ Group   1 Type N   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   2 Type C   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   3 Type O   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   4 Type H   : 5s2p1d contracted to 3s1p1d pattern {311/2/1}
+
+Atom   0N    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2C    basis set group =>   2
+Atom   3C    basis set group =>   2
+Atom   4C    basis set group =>   2
+Atom   5C    basis set group =>   2
+Atom   6C    basis set group =>   2
+Atom   7C    basis set group =>   2
+Atom   8C    basis set group =>   2
+Atom   9C    basis set group =>   2
+Atom  10C    basis set group =>   2
+Atom  11O    basis set group =>   3
+Atom  12C    basis set group =>   2
+Atom  13C    basis set group =>   2
+Atom  14C    basis set group =>   2
+Atom  15N    basis set group =>   1
+Atom  16C    basis set group =>   2
+Atom  17C    basis set group =>   2
+Atom  18C    basis set group =>   2
+Atom  19H    basis set group =>   4
+Atom  20H    basis set group =>   4
+Atom  21H    basis set group =>   4
+Atom  22H    basis set group =>   4
+Atom  23H    basis set group =>   4
+Atom  24H    basis set group =>   4
+Atom  25H    basis set group =>   4
+Atom  26H    basis set group =>   4
+Atom  27H    basis set group =>   4
+Atom  28H    basis set group =>   4
+Atom  29H    basis set group =>   4
+Atom  30H    basis set group =>   4
+Atom  31H    basis set group =>   4
+Atom  32H    basis set group =>   4
+Atom  33H    basis set group =>   4
+Atom  34H    basis set group =>   4
+Atom  35H    basis set group =>   4
+Atom  36H    basis set group =>   4
+Atom  37H    basis set group =>   4
+Atom  38H    basis set group =>   4
+Atom  39H    basis set group =>   4
+Atom  40H    basis set group =>   4
+Atom  41H    basis set group =>   4
+Atom  42H    basis set group =>   4
+Atom  43H    basis set group =>   4
+Atom  44H    basis set group =>   4
+Atom  45H    basis set group =>   4
+------------------------------------------------------------------------------
+                             ORCA STARTUP CALCULATIONS
+                           -- RI-GTO INTEGRALS CHOSEN --
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+                   ___                                                        
+                  /   \      - P O W E R E D   B Y -                         
+                 /     \                                                     
+                 |  |  |   _    _      __       _____    __    __             
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
+                |  |  |   |  __  | /  /__\  \  |    /   |      \           
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
+                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
+                                                                              
+                      - O R C A' S   B I G   F R I E N D -                    
+                                      &                                       
+                       - I N T E G R A L  F E E D E R -                       
+                                                                              
+ v1 FN, 2020, v2 2021, v3 2022-2024                                           
+------------------------------------------------------------------------------
+
+
+----------------------
+SHARK INTEGRAL PACKAGE
+----------------------
+
+Number of atoms                             ...     46
+Number of basis functions                   ...    396
+Number of shells                            ...    206
+Maximum angular momentum                    ...      2
+Integral batch strategy                     ... SHARK/LIBINT Hybrid
+RI-J (if used) integral strategy            ... SPLIT-RIJ (Revised 2003 algorithm where possible)
+Printlevel                                  ...      1
+Contraction scheme used                     ... SEGMENTED contraction
+Prescreening option                         ... SCHWARTZ
+   Thresh                                   ... 1.000e-10
+   Tcut                                     ... 1.000e-11
+   Tpresel                                  ... 1.000e-11 
+Coulomb Range Separation                    ... NOT USED
+Exchange Range Separation                   ... NOT USED
+Multipole approximations                    ... NOT USED
+Finite Nucleus Model                        ... NOT USED
+CABS basis                                  ... NOT available
+Auxiliary Coulomb fitting basis             ... AVAILABLE
+   # of basis functions in Aux-J            ...   1228
+   # of shells in Aux-J                     ...    420
+   Maximum angular momentum in Aux-J        ...      4
+Auxiliary J/K fitting basis                 ... NOT available
+Auxiliary Correlation fitting basis         ... NOT available
+Auxiliary 'external' fitting basis          ... NOT available
+
+Checking pre-screening integrals            ... done (  0.0 sec) Dimension = 206
+   => SHARK Basis and OBASIS are compatible. Storing Pre-screening
+Shell pair information
+Shell pair cut-off parameter TPreSel        ...   1.0e-11
+Total number of shell pairs                 ...     21321
+Shell pairs after pre-screening             ...     16058
+Total number of primitive shell pairs       ...     93576
+Primitive shell pairs kept                  ...     43543
+          la=0 lb=0:   6008 shell pairs
+          la=1 lb=0:   6096 shell pairs
+          la=1 lb=1:   1483 shell pairs
+          la=2 lb=0:   1535 shell pairs
+          la=2 lb=1:    836 shell pairs
+          la=2 lb=2:    100 shell pairs
+
+Checking whether 4 symmetric matrices of dimension 396 fit in memory
+:Max Core in MB      =   4096.00
+ MB in use           =     23.88
+ MB left             =   4072.12
+ MB needed           =      2.40
+ Data fit in memory  = YES
+Calculating RI/J V-Matrix + Cholesky decomp.... done (  0.1 sec)
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=   1424.544263090419 Eh
+
+Diagonalization of the overlap matrix:
+Smallest eigenvalue                        ... 1.756e-06
+Time for diagonalization                   ...    0.016 sec
+Threshold for overlap eigenvalues          ... 1.000e-07
+Number of eigenvalues below threshold      ... 0
+Time for construction of square roots      ...    0.017 sec
+Total time needed                          ...    0.040 sec
+
+-------------------
+DFT GRID GENERATION
+-------------------
+
+General Integration Accuracy     IntAcc      ... 4.388
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 4 (Lebedev-302)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-10
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... off
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Diffuse basis detected: some atoms will have their outermost
+                        angular grid increased by 1.
+
+Total number of grid points                  ...   203936
+Total number of batches                      ...     3209
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     4433
+
+--------------------
+COSX GRID GENERATION
+--------------------
+
+GRIDX 1
+-------
+General Integration Accuracy     IntAcc      ... 3.816
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 1 (Lebedev-50)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-10
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Diffuse basis detected: some atoms will have their outermost
+                        angular grid increased by 1.
+
+Total number of grid points                  ...    26018
+Total number of batches                      ...      233
+Average number of points per batch           ...      111
+Average number of grid points per atom       ...      566
+UseSFitting                                  ... on
+
+GRIDX 2
+-------
+General Integration Accuracy     IntAcc      ... 4.020
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 2 (Lebedev-110)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-10
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Diffuse basis detected: some atoms will have their outermost
+                        angular grid increased by 1.
+
+Total number of grid points                  ...    57997
+Total number of batches                      ...      480
+Average number of points per batch           ...      120
+Average number of grid points per atom       ...     1261
+UseSFitting                                  ... on
+
+GRIDX 3
+-------
+General Integration Accuracy     IntAcc      ... 4.338
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 3 (Lebedev-194)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-10
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Diffuse basis detected: some atoms will have their outermost
+                        angular grid increased by 1.
+
+Total number of grid points                  ...   124762
+Total number of batches                      ...     1001
+Average number of points per batch           ...      124
+Average number of grid points per atom       ...     2712
+UseSFitting                                  ... on
+Grids setup in   6.2 sec
+Initializing property integral containers    ... done (  0.0 sec)
+
+SHARK setup successfully completed in   6.7 seconds
+
+Maximum memory used throughout the entire STARTUP-calculation: 93.8 MB
+-------------------------------------------------------------------------------
+                                 ORCA GUESS
+                   Start orbitals & Density for SCF / CASSCF
+-------------------------------------------------------------------------------
+
+------------
+SCF SETTINGS
+------------
+Hamiltonian:
+ Density Functional     Method          .... DFT(GTOs)
+ Exchange Functional    Exchange        .... B88
+   X-Alpha parameter    XAlpha          ....  0.666667
+   Becke's b parameter  XBeta           ....  0.004200
+ Correlation Functional Correlation     .... LYP
+ LDA part of GGA corr.  LDAOpt          .... VWN-5
+ Gradients option       PostSCFGGA      .... off
+ Hybrid DFT is turned on
+   Fraction HF Exchange ScalHFX         ....  0.200000
+   Scaling of DF-GGA-X  ScalDFX         ....  0.720000
+   Scaling of DF-GGA-C  ScalDFC         ....  0.810000
+   Scaling of DF-LDA-C  ScalLDAC        ....  1.000000
+   Perturbative correction              ....  0.000000
+   NL short-range parameter             ....  4.800000
+ RI-approximation to the Coulomb term is turned on
+   Number of AuxJ basis functions       .... 1228
+   RIJ-COSX (HFX calculated with COS-X)).... on
+
+
+General Settings:
+ Integral files         IntName         .... c5_nmr
+ Hartree-Fock type      HFTyp           .... RHF
+ Total Charge           Charge          ....    1
+ Multiplicity           Mult            ....    1
+ Number of Electrons    NEL             ....  144
+ Basis Dimension        Dim             ....  396
+ Nuclear Repulsion      ENuc            ....   1424.5442630904 Eh
+
+Convergence Acceleration:
+ AO-DIIS                CNVDIIS         .... on
+   Start iteration      DIISMaxIt       ....    12
+   Startup error        DIISStart       ....  0.200000
+   # of expansion vecs  DIISMaxEq       ....     5
+   Bias factor          DIISBfac        ....   1.050
+   Max. coefficient     DIISMaxC        ....  10.000
+ MO-DIIS                CNVKDIIS        .... off
+ Trust-Rad. Augm. Hess. CNVTRAH         .... auto
+   Auto Start mean grad. ratio tolernc. ....  1.125000
+   Auto Start start iteration           ....    50
+   Auto Start num. interpolation iter.  ....    10
+   Max. Number of Micro iterations      ....    24
+   Max. Number of Macro iterations      .... Maxiter - #DIIS iter
+   Number of Davidson start vectors     ....     2
+   Converg. threshold    (grad. norm)   ....   5.000e-05
+   Grad. Scal. Fac. for Micro threshold ....   0.100
+   Minimum threshold for Micro iter.    ....   1.000e-02
+   NR start threshold (gradient norm)   ....   1.000e-04
+   Initial trust radius                 ....   0.400
+   Minimum AH scaling param. (alpha)    ....   1.000
+   Maximum AH scaling param. (alpha)    .... 1000.000
+   Quad. conv. algorithm                .... NR
+   White noise on init. David. guess    .... on
+   Maximum white noise                  ....   0.010
+   Pseudo random numbers                .... off
+   Inactive MOs                         .... canonical
+   Orbital update algorithm             .... Taylor
+   Preconditioner                       .... Diag
+   Full preconditioner red. dimension   ....   250
+ SOSCF                 CNVSOSCF           .... on
+   Start iteration     SOSCFMaxIt         ....   150
+   Startup grad/error  SOSCFStart         ....  0.003300
+   Hessian update      SOSCFHessUp        .... L-BFGS
+   Autom. constraints  SOSCFAutoConstrain .... off
+ Level Shifting         CNVShift        .... on
+   Level shift para.    LevelShift      ....    0.2500
+   Turn off err/grad.   ShiftErr        ....    0.0010
+ Zerner damping         CNVZerner       .... off
+ Static damping         CNVDamp         .... on
+   Fraction old density DampFac         ....    0.7000
+   Max. Damping (<1)    DampMax         ....    0.9800
+   Min. Damping (>=0)   DampMin         ....    0.0000
+   Turn off err/grad.   DampErr         ....    0.1000
+
+SCF Procedure:
+ Maximum # iterations   MaxIter         ....   125
+ SCF integral mode      SCFMode         .... Direct
+   Integral package                     .... SHARK and LIBINT hybrid scheme
+ Reset frequency        DirectResetFreq ....    20
+ Integral Threshold     Thresh          ....  1.000e-10 Eh
+ Primitive CutOff       TCut            ....  1.000e-11 Eh
+
+Convergence Tolerance:
+ Convergence Check Mode ConvCheckMode   .... Total+1el-Energy
+ Convergence forced     ConvForced      .... 0
+ Energy Change          TolE            ....  1.000e-06 Eh
+ 1-El. energy change                    ....  1.000e-03 Eh
+ Orbital Gradient       TolG            ....  5.000e-05
+ Orbital Rotation angle TolX            ....  5.000e-05
+ DIIS Error             TolErr          ....  1.000e-06
+
+------------------------------
+INITIAL GUESS: MODEL POTENTIAL
+------------------------------
+Loading Hartree-Fock densities                     ... done
+Calculating cut-offs                               ... done
+Initializing the effective Hamiltonian             ... done
+Setting up the integral package (SHARK)            ... done
+Starting the Coulomb interaction                   ... done (   1.2 sec)
+Making the grid                                    ... done (   0.8 sec)
+Mapping shells                                     ... done
+Starting the XC term evaluation                    ... done (   0.8 sec)
+  promolecular density results
+     # of electrons  =    144.988260725
+     EX              =   -111.706802424
+     EC              =     -4.803865822
+     EX+EC           =   -116.510668246
+Transforming the Hamiltonian                       ... done (   0.0 sec)
+Diagonalizing the Hamiltonian                      ... done (   0.0 sec)
+Back transforming the eigenvectors                 ... done (   0.0 sec)
+Now organizing SCF variables                       ... done
+                      ------------------
+                      INITIAL GUESS DONE (   2.8 sec)
+                      ------------------
+             **** ENERGY FILE WAS UPDATED (c5_nmr.en.tmp) ****
+Finished Guess after   3.0 sec
+Maximum memory used throughout the entire GUESS-calculation: 36.2 MB
+
+-------------------------------------------------------------------------------------------
+                                      ORCA LEAN-SCF
+                              memory conserving SCF solver
+-------------------------------------------------------------------------------------------
+
+--------------------
+CPCM SOLVATION MODEL
+--------------------
+CPCM parameters:
+  Epsilon                                         ...       8.9990
+  Refrac                                          ...       1.4242
+  Rsolv                                           ...       1.3000
+  Surface type                                    ... GAUSSIAN VDW
+  Discretization scheme                           ... Constant charge density
+    Threshold for H atoms                         ...       5.0000 (charges/Ang^2)
+    Threshold for non-H atoms                     ...       5.0000 (charges/Ang^2)
+  Epsilon function type                           ...         CPCM
+Solvent:                                          ... DICHLOROMETHANE
+Radii:
+  Scheme                                          ... Element-dependent radii
+  Radius for N  used is    3.5149 Bohr (=   1.8600 Ang.)
+  Radius for C  used is    3.8550 Bohr (=   2.0400 Ang.)
+  Radius for O  used is    3.4469 Bohr (=   1.8240 Ang.)
+  Radius for H  used is    2.4944 Bohr (=   1.3200 Ang.)
+Calculating surface                               ...        done! (  0.0s)
+Cavity surface points                             ...         3754
+Cavity Volume                                     ...    2136.2931
+Cavity Surface-area                               ...    1272.3731
+Calculating surface distance matrix               ...        done! (  0.1s)
+Performing Cholesky decomposition & store         ...        done! (  0.6s)
+Overall time for CPCM initialization              ...                 0.7s
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+    1    -809.5942166197673941     0.00e+00  9.74e-03  1.15e+00  1.76e-01  0.700  36.8
+Warning: op=0 Small HOMO/LUMO gap (   0.083) - skipping pre-diagonalization
+         Will do a full diagonalization
+    2    -809.7835456438524488    -1.89e-01  1.07e-02  1.18e+00  9.18e-02  0.700  18.7
+                               ***Turning on AO-DIIS***
+    3    -809.8634589527173375    -7.99e-02  2.66e-03  2.33e-01  3.44e-02  0.700  18.4
+    4    -809.9096679243011749    -4.62e-02  9.53e-03  1.50e+00  1.72e-02  0.000  17.2
+    5    -810.0099743318687615    -1.00e-01  3.13e-03  3.83e-01  4.28e-03  0.000  18.0
+                              *** Initializing SOSCF ***
+---------------------------------------S-O-S-C-F--------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     MaxGrad    Time(sec)
+--------------------------------------------------------------------------------------
+    6    -810.0103818493184917    -4.08e-04  7.97e-04  8.37e-02  1.50e-03    15.9
+               *** Restarting incremental Fock matrix formation ***
+    7    -810.0105210733377135    -1.39e-04  6.58e-03  7.37e-01  2.44e-04    36.8
+    8    -810.0105181160324719     2.96e-06  1.11e-03  1.57e-01  4.21e-04    25.1
+    9    -810.0105298395292266    -1.17e-05  1.96e-03  1.74e-01  6.22e-05    21.3
+   10    -810.0105297772261110     6.23e-08  1.57e-03  1.56e-01  5.54e-05    20.9
+                 **** Energy Check signals convergence ****
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  10 CYCLES          *
+               *****************************************************
+
+Recomputing exchange energy using gridx3       ... done (   56.730 sec)
+Old exchange energy                            :    -22.756620167 Eh
+New exchange energy                            :    -22.756609011 Eh
+Exchange energy change after final integration :      0.000011156 Eh
+Total energy after final integration           :   -810.010518945 Eh
+             **** ENERGY FILE WAS UPDATED (c5_nmr.en.tmp) ****
+
+----------------
+TOTAL SCF ENERGY
+----------------
+
+Total Energy       :       -810.01051894460829 Eh          -22041.50679 eV
+
+Components:
+Nuclear Repulsion  :       1424.54426309041855 Eh           38763.82011 eV
+Electronic Energy  :      -2234.48336887096775 Eh          -60803.38365 eV
+One Electron Energy:      -3905.07772541792156 Eh         -106262.56719 eV
+Two Electron Energy:       1670.59435654695358 Eh           45459.18354 eV
+CPCM Dielectric    :         -0.07142432013075 Eh              -1.94355 eV
+
+Virial components:
+Potential Energy   :      -1614.99637404781743 Eh          -43946.28552 eV
+Kinetic Energy     :        804.98585510320902 Eh           21904.77873 eV
+Virial Ratio       :          2.00624192811531
+
+DFT components:
+N(Alpha)           :       72.000106025397 electrons
+N(Beta)            :       72.000106025397 electrons
+N(Total)           :      144.000212050793 electrons
+E(X)               :      -90.273520267748 Eh       
+E(C)               :       -5.627425775099 Eh       
+E(XC)              :      -95.900946042847 Eh       
+
+CPCM Solvation Model Properties:
+Surface-charge          :         -1.04360798403024
+Corrected charge        :         -1.00000000000000
+Outlying charge corr.   :          0.00008718090092 Eh               0.00237 eV
+Free-energy (cav+disp)  :  This term is not implemented in the current solvation scheme
+
+---------------
+SCF CONVERGENCE
+---------------
+
+  Last Energy change         ...   -6.2303e-08  Tolerance :   1.0000e-06
+  Last MAX-Density change    ...    1.5627e-01  Tolerance :   1.0000e-05
+  Last RMS-Density change    ...    1.5730e-03  Tolerance :   1.0000e-06
+  Last DIIS Error            ...    1.4986e-03  Tolerance :   1.0000e-06
+  Last Orbital Gradient      ...    5.5384e-05  Tolerance :   5.0000e-05
+  Last Orbital Rotation      ...    1.3496e-04  Tolerance :   5.0000e-05
+
+
+----------------
+ORBITAL ENERGIES
+----------------
+
+  NO   OCC          E(Eh)            E(eV) 
+   0   2.0000     -19.219963      -523.0018 
+   1   2.0000     -14.473436      -393.8422 
+   2   2.0000     -14.332251      -390.0004 
+   3   2.0000     -10.309220      -280.5281 
+   4   2.0000     -10.283220      -279.8206 
+   5   2.0000     -10.277333      -279.6604 
+   6   2.0000     -10.255823      -279.0751 
+   7   2.0000     -10.253847      -279.0214 
+   8   2.0000     -10.247843      -278.8580 
+   9   2.0000     -10.245110      -278.7836 
+  10   2.0000     -10.222620      -278.1716 
+  11   2.0000     -10.204318      -277.6736 
+  12   2.0000     -10.202602      -277.6269 
+  13   2.0000     -10.200728      -277.5759 
+  14   2.0000     -10.187794      -277.2240 
+  15   2.0000     -10.183711      -277.1129 
+  16   2.0000     -10.182548      -277.0812 
+  17   2.0000     -10.181395      -277.0499 
+  18   2.0000     -10.171268      -276.7743 
+  19   2.0000      -1.113264       -30.2935 
+  20   2.0000      -1.053619       -28.6704 
+  21   2.0000      -0.937704       -25.5162 
+  22   2.0000      -0.873680       -23.7741 
+  23   2.0000      -0.832113       -22.6430 
+  24   2.0000      -0.818884       -22.2830 
+  25   2.0000      -0.791522       -21.5384 
+  26   2.0000      -0.776959       -21.1421 
+  27   2.0000      -0.772659       -21.0251 
+  28   2.0000      -0.720997       -19.6193 
+  29   2.0000      -0.706829       -19.2338 
+  30   2.0000      -0.691097       -18.8057 
+  31   2.0000      -0.680309       -18.5121 
+  32   2.0000      -0.658065       -17.9069 
+  33   2.0000      -0.628662       -17.1068 
+  34   2.0000      -0.595429       -16.2024 
+  35   2.0000      -0.591253       -16.0888 
+  36   2.0000      -0.580410       -15.7938 
+  37   2.0000      -0.574602       -15.6357 
+  38   2.0000      -0.557044       -15.1579 
+  39   2.0000      -0.550107       -14.9692 
+  40   2.0000      -0.523787       -14.2530 
+  41   2.0000      -0.509554       -13.8657 
+  42   2.0000      -0.500100       -13.6084 
+  43   2.0000      -0.490554       -13.3487 
+  44   2.0000      -0.489064       -13.3081 
+  45   2.0000      -0.484849       -13.1934 
+  46   2.0000      -0.478567       -13.0225 
+  47   2.0000      -0.456643       -12.4259 
+  48   2.0000      -0.451033       -12.2732 
+  49   2.0000      -0.442750       -12.0478 
+  50   2.0000      -0.434931       -11.8351 
+  51   2.0000      -0.431855       -11.7514 
+  52   2.0000      -0.425132       -11.5684 
+  53   2.0000      -0.421853       -11.4792 
+  54   2.0000      -0.417493       -11.3606 
+  55   2.0000      -0.409637       -11.1468 
+  56   2.0000      -0.397559       -10.8181 
+  57   2.0000      -0.389044       -10.5864 
+  58   2.0000      -0.382580       -10.4105 
+  59   2.0000      -0.374049       -10.1784 
+  60   2.0000      -0.363997        -9.9049 
+  61   2.0000      -0.362821        -9.8729 
+  62   2.0000      -0.357866        -9.7380 
+  63   2.0000      -0.345526        -9.4022 
+  64   2.0000      -0.343819        -9.3558 
+  65   2.0000      -0.341076        -9.2811 
+  66   2.0000      -0.338268        -9.2048 
+  67   2.0000      -0.335024        -9.1165 
+  68   2.0000      -0.333247        -9.0681 
+  69   2.0000      -0.329437        -8.9644 
+  70   2.0000      -0.278627        -7.5818 
+  71   2.0000      -0.222121        -6.0442 
+  72   0.0000      -0.098517        -2.6808 
+  73   0.0000      -0.057085        -1.5534 
+  74   0.0000      -0.006527        -0.1776 
+  75   0.0000       0.003139         0.0854 
+  76   0.0000       0.007304         0.1988 
+  77   0.0000       0.012141         0.3304 
+  78   0.0000       0.014365         0.3909 
+  79   0.0000       0.018692         0.5086 
+  80   0.0000       0.019802         0.5388 
+  81   0.0000       0.022392         0.6093 
+  82   0.0000       0.029078         0.7913 
+*Only the first 10 virtual orbitals were printed.
+
+                    ********************************
+                    * MULLIKEN POPULATION ANALYSIS *
+                    ********************************
+
+-----------------------
+MULLIKEN ATOMIC CHARGES
+-----------------------
+   0 N :    0.226187
+   1 C :   -0.112495
+   2 C :    0.121947
+   3 C :   -0.198058
+   4 C :    0.307522
+   5 C :   -0.339786
+   6 C :   -0.649438
+   7 C :   -0.240519
+   8 C :   -0.109529
+   9 C :   -0.242577
+  10 C :   -0.856782
+  11 O :   -0.352715
+  12 C :    0.093449
+  13 C :   -1.148333
+  14 C :   -0.112966
+  15 N :   -0.047190
+  16 C :   -0.563433
+  17 C :   -0.270374
+  18 C :   -0.532691
+  19 H :    0.270625
+  20 H :    0.256056
+  21 H :    0.253248
+  22 H :    0.262525
+  23 H :    0.234866
+  24 H :    0.232515
+  25 H :    0.209061
+  26 H :    0.207352
+  27 H :    0.200459
+  28 H :    0.199775
+  29 H :    0.207406
+  30 H :    0.204965
+  31 H :    0.205651
+  32 H :    0.227867
+  33 H :    0.241201
+  34 H :    0.203674
+  35 H :    0.214374
+  36 H :    0.219657
+  37 H :    0.213869
+  38 H :    0.215124
+  39 H :    0.196956
+  40 H :    0.199357
+  41 H :    0.203698
+  42 H :    0.217066
+  43 H :    0.199343
+  44 H :    0.273702
+  45 H :    0.257389
+Sum of atomic charges:    1.0000000
+
+--------------------------------
+MULLIKEN REDUCED ORBITAL CHARGES
+--------------------------------
+  0 N s       :     3.177853  s :     3.177853
+      pz      :     1.216121  p :     3.549044
+      px      :     1.222573
+      py      :     1.110351
+      dz2     :     0.011100  d :     0.046916
+      dxz     :     0.006755
+      dyz     :     0.009497
+      dx2y2   :     0.009710
+      dxy     :     0.009854
+
+  1 C s       :     3.247488  s :     3.247488
+      pz      :     0.953825  p :     2.814783
+      px      :     1.037581
+      py      :     0.823377
+      dz2     :     0.006550  d :     0.050224
+      dxz     :     0.008834
+      dyz     :     0.013457
+      dx2y2   :     0.011968
+      dxy     :     0.009415
+
+  2 C s       :     2.980894  s :     2.980894
+      pz      :     0.970570  p :     2.861389
+      px      :     0.875271
+      py      :     1.015548
+      dz2     :     0.005734  d :     0.035771
+      dxz     :     0.005424
+      dyz     :     0.009180
+      dx2y2   :     0.008053
+      dxy     :     0.007380
+
+  3 C s       :     3.280753  s :     3.280753
+      pz      :     0.925938  p :     2.882463
+      px      :     0.922446
+      py      :     1.034079
+      dz2     :     0.006796  d :     0.034843
+      dxz     :     0.005174
+      dyz     :     0.007711
+      dx2y2   :     0.006143
+      dxy     :     0.009018
+
+  4 C s       :     2.903631  s :     2.903631
+      pz      :     0.813712  p :     2.714092
+      px      :     0.837636
+      py      :     1.062745
+      dz2     :     0.019395  d :     0.074754
+      dxz     :     0.014071
+      dyz     :     0.013939
+      dx2y2   :     0.012729
+      dxy     :     0.014620
+
+  5 C s       :     3.392200  s :     3.392200
+      pz      :     0.865616  p :     2.899320
+      px      :     0.924454
+      py      :     1.109250
+      dz2     :     0.009119  d :     0.048266
+      dxz     :     0.009961
+      dyz     :     0.010346
+      dx2y2   :     0.010899
+      dxy     :     0.007939
+
+  6 C s       :     3.780100  s :     3.780100
+      pz      :     1.041033  p :     2.819182
+      px      :     0.956647
+      py      :     0.821502
+      dz2     :     0.011547  d :     0.050155
+      dxz     :     0.004030
+      dyz     :     0.012032
+      dx2y2   :     0.008528
+      dxy     :     0.014018
+
+  7 C s       :     3.422656  s :     3.422656
+      pz      :     0.863666  p :     2.778506
+      px      :     0.927825
+      py      :     0.987015
+      dz2     :     0.008303  d :     0.039357
+      dxz     :     0.004265
+      dyz     :     0.010771
+      dx2y2   :     0.004644
+      dxy     :     0.011374
+
+  8 C s       :     3.173225  s :     3.173225
+      pz      :     1.009900  p :     2.896494
+      px      :     0.888068
+      py      :     0.998526
+      dz2     :     0.009244  d :     0.039811
+      dxz     :     0.003785
+      dyz     :     0.010295
+      dx2y2   :     0.004725
+      dxy     :     0.011761
+
+  9 C s       :     3.353970  s :     3.353970
+      pz      :     0.971384  p :     2.848293
+      px      :     0.889483
+      py      :     0.987427
+      dz2     :     0.008838  d :     0.040314
+      dxz     :     0.004156
+      dyz     :     0.010881
+      dx2y2   :     0.004820
+      dxy     :     0.011619
+
+ 10 C s       :     3.701731  s :     3.701731
+      pz      :     1.111056  p :     3.120589
+      px      :     0.940545
+      py      :     1.068988
+      dz2     :     0.006411  d :     0.034463
+      dxz     :     0.002860
+      dyz     :     0.010975
+      dx2y2   :     0.004281
+      dxy     :     0.009936
+
+ 11 O s       :     3.863912  s :     3.863912
+      pz      :     1.489428  p :     4.459474
+      px      :     1.415710
+      py      :     1.554335
+      dz2     :     0.006893  d :     0.029329
+      dxz     :     0.005974
+      dyz     :     0.004905
+      dx2y2   :     0.004946
+      dxy     :     0.006612
+
+ 12 C s       :     2.968208  s :     2.968208
+      pz      :     1.151123  p :     2.878174
+      px      :     0.915297
+      py      :     0.811755
+      dz2     :     0.010512  d :     0.060169
+      dxz     :     0.013501
+      dyz     :     0.008752
+      dx2y2   :     0.008522
+      dxy     :     0.018882
+
+ 13 C s       :     4.324354  s :     4.324354
+      pz      :     0.924694  p :     2.764526
+      px      :     0.881188
+      py      :     0.958644
+      dz2     :     0.012154  d :     0.059454
+      dxz     :     0.012735
+      dyz     :     0.007476
+      dx2y2   :     0.012596
+      dxy     :     0.014493
+
+ 14 C s       :     3.188293  s :     3.188293
+      pz      :     0.816176  p :     2.885622
+      px      :     0.949115
+      py      :     1.120331
+      dz2     :     0.010061  d :     0.039051
+      dxz     :     0.008857
+      dyz     :     0.003151
+      dx2y2   :     0.003785
+      dxy     :     0.013197
+
+ 15 N s       :     3.305794  s :     3.305794
+      pz      :     1.045710  p :     3.703893
+      px      :     1.120646
+      py      :     1.537537
+      dz2     :     0.010022  d :     0.037503
+      dxz     :     0.009086
+      dyz     :     0.005174
+      dx2y2   :     0.005955
+      dxy     :     0.007266
+
+ 16 C s       :     3.548391  s :     3.548391
+      pz      :     1.012589  p :     2.976149
+      px      :     0.939670
+      py      :     1.023889
+      dz2     :     0.009681  d :     0.038893
+      dxz     :     0.008757
+      dyz     :     0.004758
+      dx2y2   :     0.005902
+      dxy     :     0.009796
+
+ 17 C s       :     3.365661  s :     3.365661
+      pz      :     0.760987  p :     2.852026
+      px      :     1.043578
+      py      :     1.047460
+      dz2     :     0.015572  d :     0.052688
+      dxz     :     0.007430
+      dyz     :     0.012518
+      dx2y2   :     0.011965
+      dxy     :     0.005203
+
+ 18 C s       :     3.434495  s :     3.434495
+      pz      :     1.029856  p :     3.048510
+      px      :     0.890825
+      py      :     1.127828
+      dz2     :     0.014206  d :     0.049686
+      dxz     :     0.009718
+      dyz     :     0.002600
+      dx2y2   :     0.006126
+      dxy     :     0.017036
+
+ 19 H s       :     0.729375  s :     0.729375
+
+ 20 H s       :     0.743944  s :     0.743944
+
+ 21 H s       :     0.746752  s :     0.746752
+
+ 22 H s       :     0.737475  s :     0.737475
+
+ 23 H s       :     0.765134  s :     0.765134
+
+ 24 H s       :     0.767485  s :     0.767485
+
+ 25 H s       :     0.790939  s :     0.790939
+
+ 26 H s       :     0.792648  s :     0.792648
+
+ 27 H s       :     0.799541  s :     0.799541
+
+ 28 H s       :     0.800225  s :     0.800225
+
+ 29 H s       :     0.792594  s :     0.792594
+
+ 30 H s       :     0.795035  s :     0.795035
+
+ 31 H s       :     0.794349  s :     0.794349
+
+ 32 H s       :     0.772133  s :     0.772133
+
+ 33 H s       :     0.758799  s :     0.758799
+
+ 34 H s       :     0.796326  s :     0.796326
+
+ 35 H s       :     0.785626  s :     0.785626
+
+ 36 H s       :     0.780343  s :     0.780343
+
+ 37 H s       :     0.786131  s :     0.786131
+
+ 38 H s       :     0.784876  s :     0.784876
+
+ 39 H s       :     0.803044  s :     0.803044
+
+ 40 H s       :     0.800643  s :     0.800643
+
+ 41 H s       :     0.796302  s :     0.796302
+
+ 42 H s       :     0.782934  s :     0.782934
+
+ 43 H s       :     0.800657  s :     0.800657
+
+ 44 H s       :     0.726298  s :     0.726298
+
+ 45 H s       :     0.742611  s :     0.742611
+
+
+
+                     *******************************
+                     * LOEWDIN POPULATION ANALYSIS *
+                     *******************************
+
+----------------------
+LOEWDIN ATOMIC CHARGES
+----------------------
+   0 N :   -0.131234
+   1 C :   -0.080300
+   2 C :   -0.136359
+   3 C :   -0.136422
+   4 C :    0.070048
+   5 C :   -0.050508
+   6 C :   -0.226236
+   7 C :   -0.363415
+   8 C :   -0.384537
+   9 C :   -0.390055
+  10 C :   -0.520041
+  11 O :   -0.353297
+  12 C :   -0.144980
+  13 C :   -0.184083
+  14 C :   -0.351034
+  15 N :   -0.450830
+  16 C :   -0.361639
+  17 C :   -0.264127
+  18 C :   -0.383178
+  19 H :    0.265380
+  20 H :    0.245846
+  21 H :    0.240143
+  22 H :    0.237795
+  23 H :    0.216542
+  24 H :    0.218199
+  25 H :    0.208904
+  26 H :    0.205885
+  27 H :    0.194420
+  28 H :    0.194372
+  29 H :    0.189029
+  30 H :    0.185948
+  31 H :    0.188455
+  32 H :    0.226204
+  33 H :    0.235739
+  34 H :    0.226922
+  35 H :    0.215677
+  36 H :    0.209085
+  37 H :    0.201053
+  38 H :    0.204683
+  39 H :    0.206188
+  40 H :    0.199223
+  41 H :    0.199613
+  42 H :    0.201375
+  43 H :    0.194056
+  44 H :    0.277992
+  45 H :    0.253500
+
+-------------------------------
+LOEWDIN REDUCED ORBITAL CHARGES
+-------------------------------
+  0 N s       :     3.088847  s :     3.088847
+      pz      :     1.306282  p :     3.927488
+      px      :     1.315719
+      py      :     1.305487
+      dz2     :     0.025538  d :     0.114900
+      dxz     :     0.017769
+      dyz     :     0.024647
+      dx2y2   :     0.022572
+      dxy     :     0.024373
+
+  1 C s       :     2.873996  s :     2.873996
+      pz      :     1.012481  p :     3.090447
+      px      :     1.063145
+      py      :     1.014822
+      dz2     :     0.014687  d :     0.115857
+      dxz     :     0.016686
+      dyz     :     0.032352
+      dx2y2   :     0.028861
+      dxy     :     0.023271
+
+  2 C s       :     2.899806  s :     2.899806
+      pz      :     1.037684  p :     3.151415
+      px      :     1.022873
+      py      :     1.090858
+      dz2     :     0.013134  d :     0.085137
+      dxz     :     0.014447
+      dyz     :     0.019624
+      dx2y2   :     0.018662
+      dxy     :     0.019270
+
+  3 C s       :     2.897311  s :     2.897311
+      pz      :     1.029138  p :     3.157778
+      px      :     1.049980
+      py      :     1.078660
+      dz2     :     0.014683  d :     0.081334
+      dxz     :     0.013548
+      dyz     :     0.019640
+      dx2y2   :     0.014691
+      dxy     :     0.018771
+
+  4 C s       :     2.796005  s :     2.796005
+      pz      :     0.935639  p :     2.955367
+      px      :     0.938491
+      py      :     1.081236
+      dz2     :     0.041820  d :     0.178580
+      dxz     :     0.034481
+      dyz     :     0.035865
+      dx2y2   :     0.030163
+      dxy     :     0.036251
+
+  5 C s       :     2.866882  s :     2.866882
+      pz      :     0.990638  p :     3.071800
+      px      :     0.973437
+      py      :     1.107725
+      dz2     :     0.019839  d :     0.111826
+      dxz     :     0.025719
+      dyz     :     0.022149
+      dx2y2   :     0.024001
+      dxy     :     0.020119
+
+  6 C s       :     2.931835  s :     2.931835
+      pz      :     1.150266  p :     3.191369
+      px      :     1.061112
+      py      :     0.979991
+      dz2     :     0.022704  d :     0.103031
+      dxz     :     0.007685
+      dyz     :     0.025829
+      dx2y2   :     0.017426
+      dxy     :     0.029387
+
+  7 C s       :     2.951007  s :     2.951007
+      pz      :     1.091597  p :     3.329259
+      px      :     1.117793
+      py      :     1.119869
+      dz2     :     0.017733  d :     0.083149
+      dxz     :     0.009548
+      dyz     :     0.022696
+      dx2y2   :     0.009794
+      dxy     :     0.023377
+
+  8 C s       :     2.956220  s :     2.956220
+      pz      :     1.127648  p :     3.344892
+      px      :     1.098172
+      py      :     1.119073
+      dz2     :     0.019062  d :     0.083425
+      dxz     :     0.008122
+      dyz     :     0.021420
+      dx2y2   :     0.010491
+      dxy     :     0.024330
+
+  9 C s       :     2.966104  s :     2.966104
+      pz      :     1.108442  p :     3.339667
+      px      :     1.111678
+      py      :     1.119546
+      dz2     :     0.018364  d :     0.084284
+      dxz     :     0.008885
+      dyz     :     0.022662
+      dx2y2   :     0.010460
+      dxy     :     0.023913
+
+ 10 C s       :     3.015769  s :     3.015769
+      pz      :     1.166339  p :     3.437034
+      px      :     1.116395
+      py      :     1.154301
+      dz2     :     0.012286  d :     0.067237
+      dxz     :     0.005732
+      dyz     :     0.019971
+      dx2y2   :     0.009188
+      dxy     :     0.020059
+
+ 11 O s       :     3.467537  s :     3.467537
+      pz      :     1.607882  p :     4.816517
+      px      :     1.542109
+      py      :     1.666526
+      dz2     :     0.014267  d :     0.069243
+      dxz     :     0.017063
+      dyz     :     0.010721
+      dx2y2   :     0.011912
+      dxy     :     0.015280
+
+ 12 C s       :     2.920978  s :     2.920978
+      pz      :     1.129737  p :     3.098640
+      px      :     0.998770
+      py      :     0.970133
+      dz2     :     0.021174  d :     0.125361
+      dxz     :     0.028378
+      dyz     :     0.017855
+      dx2y2   :     0.017737
+      dxy     :     0.040218
+
+ 13 C s       :     2.892699  s :     2.892699
+      pz      :     1.077474  p :     3.161029
+      px      :     1.032315
+      py      :     1.051241
+      dz2     :     0.026393  d :     0.130355
+      dxz     :     0.030399
+      dyz     :     0.015732
+      dx2y2   :     0.026350
+      dxy     :     0.031481
+
+ 14 C s       :     2.947235  s :     2.947235
+      pz      :     1.065715  p :     3.321639
+      px      :     1.107886
+      py      :     1.148038
+      dz2     :     0.021285  d :     0.082160
+      dxz     :     0.022480
+      dyz     :     0.006297
+      dx2y2   :     0.007412
+      dxy     :     0.024687
+
+ 15 N s       :     3.177805  s :     3.177805
+      pz      :     1.256819  p :     4.183105
+      px      :     1.321669
+      py      :     1.604617
+      dz2     :     0.026216  d :     0.089920
+      dxz     :     0.022982
+      dyz     :     0.010654
+      dx2y2   :     0.012908
+      dxy     :     0.017160
+
+ 16 C s       :     2.951481  s :     2.951481
+      pz      :     1.112834  p :     3.328482
+      px      :     1.092938
+      py      :     1.122711
+      dz2     :     0.018509  d :     0.081676
+      dxz     :     0.020511
+      dyz     :     0.009853
+      dx2y2   :     0.012172
+      dxy     :     0.020632
+
+ 17 C s       :     2.932703  s :     2.932703
+      pz      :     0.964008  p :     3.222964
+      px      :     1.126325
+      py      :     1.132631
+      dz2     :     0.033547  d :     0.108460
+      dxz     :     0.015605
+      dyz     :     0.025962
+      dx2y2   :     0.022644
+      dxy     :     0.010701
+
+ 18 C s       :     2.972923  s :     2.972923
+      pz      :     1.110524  p :     3.311521
+      px      :     1.038000
+      py      :     1.162997
+      dz2     :     0.027356  d :     0.098733
+      dxz     :     0.020659
+      dyz     :     0.004624
+      dx2y2   :     0.012490
+      dxy     :     0.033603
+
+ 19 H s       :     0.734620  s :     0.734620
+
+ 20 H s       :     0.754154  s :     0.754154
+
+ 21 H s       :     0.759857  s :     0.759857
+
+ 22 H s       :     0.762205  s :     0.762205
+
+ 23 H s       :     0.783458  s :     0.783458
+
+ 24 H s       :     0.781801  s :     0.781801
+
+ 25 H s       :     0.791096  s :     0.791096
+
+ 26 H s       :     0.794115  s :     0.794115
+
+ 27 H s       :     0.805580  s :     0.805580
+
+ 28 H s       :     0.805628  s :     0.805628
+
+ 29 H s       :     0.810971  s :     0.810971
+
+ 30 H s       :     0.814052  s :     0.814052
+
+ 31 H s       :     0.811545  s :     0.811545
+
+ 32 H s       :     0.773796  s :     0.773796
+
+ 33 H s       :     0.764261  s :     0.764261
+
+ 34 H s       :     0.773078  s :     0.773078
+
+ 35 H s       :     0.784323  s :     0.784323
+
+ 36 H s       :     0.790915  s :     0.790915
+
+ 37 H s       :     0.798947  s :     0.798947
+
+ 38 H s       :     0.795317  s :     0.795317
+
+ 39 H s       :     0.793812  s :     0.793812
+
+ 40 H s       :     0.800777  s :     0.800777
+
+ 41 H s       :     0.800387  s :     0.800387
+
+ 42 H s       :     0.798625  s :     0.798625
+
+ 43 H s       :     0.805944  s :     0.805944
+
+ 44 H s       :     0.722008  s :     0.722008
+
+ 45 H s       :     0.746500  s :     0.746500
+
+
+
+                      *****************************
+                      * MAYER POPULATION ANALYSIS *
+                      *****************************
+
+  NA   - Mulliken gross atomic population
+  ZA   - Total nuclear charge
+  QA   - Mulliken gross atomic charge
+  VA   - Mayer's total valence
+  BVA  - Mayer's bonded valence
+  FA   - Mayer's free valence
+
+  ATOM       NA         ZA         QA         VA         BVA        FA
+  0 N      6.7738     7.0000     0.2262     2.7549     2.7549    -0.0000
+  1 C      6.1125     6.0000    -0.1125     3.8312     3.8312     0.0000
+  2 C      5.8781     6.0000     0.1219     3.1813     3.1813    -0.0000
+  3 C      6.1981     6.0000    -0.1981     3.6042     3.6042     0.0000
+  4 C      5.6925     6.0000     0.3075     4.0381     4.0381     0.0000
+  5 C      6.3398     6.0000    -0.3398     3.9012     3.9012     0.0000
+  6 C      6.6494     6.0000    -0.6494     3.0916     3.0916     0.0000
+  7 C      6.2405     6.0000    -0.2405     2.6259     2.6259    -0.0000
+  8 C      6.1095     6.0000    -0.1095     2.8069     2.8069    -0.0000
+  9 C      6.2426     6.0000    -0.2426     2.9859     2.9859    -0.0000
+ 10 C      6.8568     6.0000    -0.8568     3.4615     3.4615    -0.0000
+ 11 O      8.3527     8.0000    -0.3527     1.6016     1.6016     0.0000
+ 12 C      5.9066     6.0000     0.0934     2.6899     2.6899    -0.0000
+ 13 C      7.1483     6.0000    -1.1483     3.1652     3.1652     0.0000
+ 14 C      6.1130     6.0000    -0.1130     2.8797     2.8797    -0.0000
+ 15 N      7.0472     7.0000    -0.0472     2.4345     2.4345    -0.0000
+ 16 C      6.5634     6.0000    -0.5634     3.3282     3.3282     0.0000
+ 17 C      6.2704     6.0000    -0.2704     3.2870     3.2870     0.0000
+ 18 C      6.5327     6.0000    -0.5327     3.5373     3.5373     0.0000
+ 19 H      0.7294     1.0000     0.2706     0.8915     0.8915     0.0000
+ 20 H      0.7439     1.0000     0.2561     0.9013     0.9013     0.0000
+ 21 H      0.7468     1.0000     0.2532     0.8939     0.8939     0.0000
+ 22 H      0.7375     1.0000     0.2625     0.8855     0.8855     0.0000
+ 23 H      0.7651     1.0000     0.2349     0.8935     0.8935     0.0000
+ 24 H      0.7675     1.0000     0.2325     0.8950     0.8950    -0.0000
+ 25 H      0.7909     1.0000     0.2091     0.9012     0.9012     0.0000
+ 26 H      0.7926     1.0000     0.2074     0.9029     0.9029    -0.0000
+ 27 H      0.7995     1.0000     0.2005     0.9054     0.9054    -0.0000
+ 28 H      0.8002     1.0000     0.1998     0.9051     0.9051    -0.0000
+ 29 H      0.7926     1.0000     0.2074     0.9081     0.9081    -0.0000
+ 30 H      0.7950     1.0000     0.2050     0.9100     0.9100    -0.0000
+ 31 H      0.7943     1.0000     0.2057     0.9086     0.9086    -0.0000
+ 32 H      0.7721     1.0000     0.2279     0.8984     0.8984     0.0000
+ 33 H      0.7588     1.0000     0.2412     0.8911     0.8911     0.0000
+ 34 H      0.7963     1.0000     0.2037     0.8998     0.8998     0.0000
+ 35 H      0.7856     1.0000     0.2144     0.9031     0.9031     0.0000
+ 36 H      0.7803     1.0000     0.2197     0.9049     0.9049     0.0000
+ 37 H      0.7861     1.0000     0.2139     0.9071     0.9071     0.0000
+ 38 H      0.7849     1.0000     0.2151     0.9027     0.9027     0.0000
+ 39 H      0.8030     1.0000     0.1970     0.9109     0.9109     0.0000
+ 40 H      0.8006     1.0000     0.1994     0.9047     0.9047     0.0000
+ 41 H      0.7963     1.0000     0.2037     0.9113     0.9113    -0.0000
+ 42 H      0.7829     1.0000     0.2171     0.9037     0.9037     0.0000
+ 43 H      0.8007     1.0000     0.1993     0.9060     0.9060     0.0000
+ 44 H      0.7263     1.0000     0.2737     0.8897     0.8897     0.0000
+ 45 H      0.7426     1.0000     0.2574     0.8966     0.8966     0.0000
+
+  Mayer bond orders larger than 0.100000
+B(  0-N ,  1-C ) :   1.2060 B(  0-N ,  2-C ) :  -0.1220 B(  0-N ,  3-C ) :   0.1722 
+B(  0-N ,  5-C ) :   1.1527 B(  0-N ,  6-C ) :   0.5050 B(  1-C ,  2-C ) :   1.4864 
+B(  1-C ,  5-C ) :   0.2038 B(  1-C , 19-H ) :   0.8805 B(  2-C ,  3-C ) :   1.1337 
+B(  2-C ,  4-C ) :   0.1148 B(  2-C ,  5-C ) :  -0.2336 B(  2-C , 12-C ) :  -0.1063 
+B(  2-C , 20-H ) :   0.9912 B(  3-C ,  4-C ) :   1.1397 B(  3-C ,  5-C ) :   0.3677 
+B(  3-C , 11-O ) :   0.1091 B(  3-C , 12-C ) :  -0.2038 B(  3-C , 13-C ) :   0.1865 
+B(  3-C , 20-H ) :  -0.1244 B(  3-C , 45-H ) :   0.8333 B(  4-C ,  5-C ) :   1.6099 
+B(  4-C , 11-O ) :   1.3617 B(  4-C , 13-C ) :  -0.2016 B(  5-C ,  6-C ) :   0.2313 
+B(  5-C , 11-O ) :  -0.5549 B(  5-C , 12-C ) :   0.3784 B(  5-C , 13-C ) :  -0.2182 
+B(  5-C , 44-H ) :   0.8026 B(  6-C ,  7-C ) :   0.5423 B(  6-C , 21-H ) :   1.0175 
+B(  6-C , 22-H ) :   1.0102 B(  7-C ,  8-C ) :   0.5628 B(  7-C , 22-H ) :  -0.1048 
+B(  7-C , 23-H ) :   0.9699 B(  7-C , 24-H ) :   1.0171 B(  8-C ,  9-C ) :   0.8285 
+B(  8-C , 24-H ) :  -0.1116 B(  8-C , 25-H ) :   0.9156 B(  8-C , 26-H ) :   0.9154 
+B(  9-C , 10-C ) :   0.5496 B(  9-C , 27-H ) :   0.9898 B(  9-C , 28-H ) :   0.9790 
+B(  9-C , 29-H ) :  -0.1042 B( 10-C , 29-H ) :   1.0075 B( 10-C , 30-H ) :   0.9897 
+B( 10-C , 31-H ) :   1.0094 B( 11-O , 12-C ) :   0.5606 B( 11-O , 13-C ) :   0.2033 
+B( 12-C , 13-C ) :   0.4470 B( 12-C , 32-H ) :   0.8294 B( 12-C , 33-H ) :   0.9717 
+B( 12-C , 34-H ) :  -0.3127 B( 12-C , 35-H ) :   0.1096 B( 13-C , 14-C ) :   0.6182 
+B( 13-C , 15-N ) :   1.0942 B( 13-C , 16-C ) :   0.1018 B( 13-C , 32-H ) :   0.1437 
+B( 13-C , 34-H ) :   1.2058 B( 13-C , 35-H ) :  -0.1795 B( 14-C , 15-N ) :  -0.1146 
+B( 14-C , 16-C ) :   0.6877 B( 14-C , 35-H ) :   1.0036 B( 14-C , 36-H ) :   0.9634 
+B( 15-N , 17-C ) :   0.7917 B( 15-N , 18-C ) :   0.8552 B( 16-C , 17-C ) :   0.7597 
+B( 16-C , 37-H ) :   1.0018 B( 16-C , 38-H ) :   1.0223 B( 17-C , 39-H ) :   0.9905 
+B( 17-C , 40-H ) :   0.9728 B( 18-C , 41-H ) :   0.9387 B( 18-C , 42-H ) :   0.9445 
+B( 18-C , 43-H ) :   0.9602 
+
+-------
+TIMINGS
+-------
+
+Total SCF time: 0 days 0 hours 5 min 5 sec 
+
+Total time                  ....     305.207 sec
+Sum of individual times     ....     286.707 sec  ( 93.9%)
+
+SCF preparation             ....       0.889 sec  (  0.3%)
+Fock matrix formation       ....     284.711 sec  ( 93.3%)
+  Startup                   ....       0.031 sec  (  0.0% of F)
+  Split-RI-J                ....      25.626 sec  (  9.0% of F)
+  Chain of spheres X        ....     214.052 sec  ( 75.2% of F)
+  XC integration            ....      25.698 sec  (  9.0% of F)
+    XC Preparation          ....       0.000 sec  (  0.0% of XC)
+    Basis function eval.    ....       7.978 sec  ( 31.0% of XC)
+    Density eval.           ....       7.510 sec  ( 29.2% of XC)
+    XC-Functional eval.     ....       0.730 sec  (  2.8% of XC)
+    XC-Potential eval.      ....       8.735 sec  ( 34.0% of XC)
+  CPCM terms                ....      37.134 sec  ( 13.0% of F)
+Diagonalization             ....       0.000 sec  (  0.0%)
+Density matrix formation    ....       0.209 sec  (  0.1%)
+Total Energy calculation    ....       0.034 sec  (  0.0%)
+Population analysis         ....       0.049 sec  (  0.0%)
+Orbital Transformation      ....       0.104 sec  (  0.0%)
+Orbital Orthonormalization  ....       0.000 sec  (  0.0%)
+DIIS solution               ....       0.498 sec  (  0.2%)
+SOSCF solution              ....       0.214 sec  (  0.1%)
+Finished LeanSCF after 305.3 sec
+
+Maximum memory used throughout the entire LEANSCF-calculation: 141.2 MB
+
+------------------------------------------------------------------------------
+                         ORCA PROPERTY INTEGRAL CALCULATIONS
+------------------------------------------------------------------------------
+
+GBWName                                   ... c5_nmr.gbw
+Number of atoms                           ...     46
+Number of basis functions                 ...    396
+Max core memory                           ...   4096 MB
+
+Dipole integrals                          ... YES
+Quadrupole integrals                      ...  NO
+Linear momentum integrals                 ...  NO
+Angular momentum integrals                ...  NO
+Higher moments length integrals           ...  NO
+Higher moments velocity integrals         ...  NO
+Kinetic energy integrals                  ...  NO
+GIAO right hand sides                     ... YES
+GIAO dipole derivative integrals          ...  NO
+SOC integrals                             ...  NO
+EPR diamagnetic integrals (GIAO)          ...  NO
+EPR gauge integrals                       ...  NO
+Field gradient integrals                  ...  NO (   0 nuclei)
+Spin-dipole/Fermi contact integrals       ...  NO (   0 nuclei)
+Contact density integrals                 ...  NO (   0 nuclei)
+Nucleus-orbit integrals                   ...  NO (   0 nuclei)
+Geometric perturbations                   ...  NO (  46 nuclei)
+
+Choice of electric origin   ... Center of mass
+Position of electric origin ... (212.8322,267.3183,314.9613) 
+Choice of magnetic origin   ... GIAO
+Position of magnetic origin ... (  0.0000,  0.0000,  0.0000) 
+
+Calculating integrals                     ... Electric Dipole (Length)     done (  0.0 sec)
+
+Calculating integrals                     ... GIAO Right Hand Sides
+     -> RIJCOSX used in SCF. Same chosen for GIAO calculation.
+  One-electron GIAO integrals (SHARK)     ... done ( 10.1 sec)
+  Calculating G(B)[P]                     ... (RI-J: SHARK-ok) (COSX-ok) (add-J+K:ok) => dG/dB done ( 64.1 sec)
+  DFT XC-terms                            ... done ( 41.6 sec)
+  Extracting occupied and virtual blocks  ... 
+  Operator  0  NO=  72 NV= 324 
+  Transforming and RHS contribution       ... done
+  Adding eps_i * S(B)_ai terms            ... done
+  Projecting overlap derivatives          ... done (  0.0 sec)
+  Building G[dS/dB_ij] (COSX)             ... done ( 10.7 sec)
+  Transforming to MO basis                ... done
+  Summing G[dS/dB_ij] into RHS contribs.  ... done
+  GIAO Right hand sides done (126.7 sec)
+
+
+Property integrals calculated in 126.7 sec
+
+Maximum memory used throughout the entire PROPINT-calculation: 95.8 MB
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY      -810.010518944608
+-------------------------   --------------------
+
+------------------------------------------------------------------------------
+                            ORCA SCF RESPONSE CALCULATION
+------------------------------------------------------------------------------
+
+GBWName                                 ... c5_nmr.gbw
+Number of atoms                         ...     46
+Number of basis functions               ...    396
+Max core memory                         ...   4096 MB
+
+Electric field perturbation             ...  NO
+Quadrupolar field perturbation          ...  NO
+Magnetic field perturbation (no GIAO)   ...  NO
+Magnetic field perturbation (with GIAO) ... YES
+Linear momentum (velocity) perturbation ...  NO
+Spin-orbit coupling perturbation        ...  NO
+Choice of electric origin               ... Center of mass
+Position of electric origin             ...   212.832202   267.318328   314.961349
+Choice of magnetic origin               ... GIAO
+Position of magnetic origin             ...     0.000000     0.000000     0.000000
+Nuclear geometric perturbations         ...  NO ( 138 perturbations)
+Nucleus-orbit perturbations             ...  NO (   0 perturbations)
+Spin-dipole/Fermi contact perturbations ...  NO (   0 perturbations)
+
+Total number of real perturbations      ...      0
+Total number of imaginary perturbations ...      3
+Total number of triplet perturbations   ...      0
+Total number of SOC perturbations       ...      0
+
+
+                              ***************************
+                              * IMAGINARY PERTURBATIONS *
+                              ***************************
+
+
+
+-------------------
+SHARK CP-SCF DRIVER
+-------------------
+
+Dimension of the orbital basis          ...    396
+Dimension of the CPSCF-problem          ...  23328
+Number of operators                     ...      1
+Max. number of iterations               ...    128
+Convergence Tolerance                   ... 1.0e-03
+Number of perturbations                 ...      3
+Perturbation type                       ... IMAGINARY
+
+----------------------------
+POPLE LINEAR EQUATION SOLVER
+----------------------------
+
+  ITERATION   0:   ||err||_max =   1.5578e+02 (  10.5 sec   0/  3 done)
+  ITERATION   1:   ||err||_max =   7.1399e+00 (   8.3 sec   0/  3 done)
+  ITERATION   2:   ||err||_max =   4.7620e-01 (   8.4 sec   0/  3 done)
+  ITERATION   3:   ||err||_max =   2.9941e-02 (   8.5 sec   0/  3 done)
+  ITERATION   4:   ||err||_max =   2.6903e-03 (   8.4 sec   0/  3 done)
+  ITERATION   5:   ||err||_max =   1.5702e-04 (   8.4 sec   3/  3 done)
+
+CP-SCF equations solved in  52.5 sec
+Response densities calculated in   0.0 sec
+
+Maximum memory used throughout the entire SCFRESP-calculation: 77.7 MB
+
+------------------------------------------------------------------------------
+                              ORCA PROPERTY CALCULATIONS
+------------------------------------------------------------------------------
+
+GBWName                                 ... c5_nmr.gbw
+Number of atoms                         ...     46
+Number of basis functions               ...    396
+Max core memory                         ...   4096 MB
+
+Electric properties:
+Dipole moment                           ... YES
+Quadrupole moment                       ...  NO
+Static polarizability (Dipole/Dipole)   ...  NO
+Static polarizability (Dipole/Quad.)    ...  NO
+Static polarizability (Quad./Quad.)     ...  NO
+Static polarizability (Velocity)        ...  NO
+Static hyperpolarizability              ...  NO
+
+Atomic electric properties:
+Dipole moment                           ...  NO
+Quadrupole moment                       ...  NO
+Static polarizability                   ...  NO
+
+Choice of electric origin               ... Center of mass
+Position of electric origin             ...   212.832202   267.318328   314.961349
+
+General magnetic properties:
+Magnetizability                         ...  NO
+
+EPR properties:
+g-Tensor (aka g-matrix)                 ...  NO
+Zero-Field splitting spin-orbit         ...  NO
+Zero-field splitting spin-spin          ...  NO
+Hyperfine couplings                     ...  NO (   0 nuclei)
+Quadrupole couplings                    ...  NO (   0 nuclei)
+Contact density                         ...  NO (   0 nuclei)
+
+NMR properties:
+Chemical shifts                         ... YES (  46 nuclei)
+Spin-rotation constants                 ...  NO (   0 nuclei)
+Spin-spin couplings                     ...  NO (   0 nuclei,    0 pairs)
+
+Choice of magnetic origin               ... GIAO
+Position of magnetic origin             ...     0.000000     0.000000     0.000000
+
+Properties with geometric perturbations:
+SCF Hessian                             ...  NO
+IR spectrum                             ...  NO
+VCD spectrum                            ...  NO
+X-ray spectroscopy properties:
+SCF XES/XAS/RIXS spectra                ...  NO
+
+SCF SOC stabilization energy            ...  NO
+Diagonal Born-Oppenheimer correction    ...  NO
+
+-------------
+DIPOLE MOMENT
+-------------
+
+Method             : SCF
+Type of density    : Electron Density
+Multiplicity       :   1
+Irrep              :   0
+Energy             :  -810.0105189446082932 Eh
+Basis              : AO
+                                X                 Y                 Z
+Electronic contribution:    -10.129265059      11.880784016      -1.556321351
+Nuclear contribution   :      7.136119635     -11.642478847       3.525822220
+                        -----------------------------------------
+Total Dipole Moment    :     -2.993145424       0.238305169       1.969500869
+                        -----------------------------------------
+Magnitude (a.u.)       :      3.590911104
+Magnitude (Debye)      :      9.127370662
+
+
+
+--------------------
+Rotational spectrum 
+--------------------
+ 
+Rotational constants in cm-1:             0.019223             0.004528             0.004122 
+Rotational constants in MHz :           576.279743           135.757164           123.565551 
+
+Dipole components along the rotational axes: 
+x,y,z [a.u.] :    -2.861085     2.169355    -0.052321 
+x,y,z [Debye]:    -7.272299     5.514061    -0.132989 
+
+ 
+
+Dipole moment calculation done in   0.0 sec 
+GIAO: Analytic para- and diamagnetic shielding integrals (SHARK)       ... done (  5.8 sec)
+-------------------
+CHEMICAL SHIELDINGS (ppm)
+-------------------
+
+Method             : SCF
+Type of density    : Electron Density
+Type of derivative : Magnetic Field (with GIAOs) (Direction=X)
+Multiplicity       :   1
+Irrep              :   0
+Basis              : AO
+ --------------
+ Nucleus   0N :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          1251.162       -828.382       225.034
+         -1184.164        977.843     -1698.648
+           397.521          5.037      1603.401
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+         -1191.477        730.813      -105.822
+          1091.207       -994.179      1648.168
+          -297.965        -46.213     -1503.599
+
+Total shielding tensor (ppm): 
+            59.685        -97.568       119.212
+           -92.957        -16.336       -50.480
+            99.556        -41.175        99.802
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          1008.800          269.310         2554.296  iso=    1277.469
+ sPSO         -1009.508         -354.361        -2325.385  iso=   -1229.752
+        ---------------  ---------------  ---------------
+ Total           -0.708          -85.051          228.911  iso=      47.717
+
+ Orientation: 
+  X          -0.4674984    0.6499611    0.5991626
+  Y           0.5533839    0.7437311   -0.3750071
+  Z           0.6893559   -0.1562517    0.7073711
+
+ --------------
+ Nucleus   1C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+         -1864.540        578.294     -2282.206
+          1479.371       -368.903      1951.776
+           132.415        173.276       147.578
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          1938.025       -586.007      2361.124
+         -1499.523        417.537     -1988.222
+           -54.703       -201.586       -92.273
+
+Total shielding tensor (ppm): 
+            73.485         -7.713        78.918
+           -20.152         48.634       -36.446
+            77.712        -28.310        55.305
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           381.295          145.371        -2612.532  iso=    -695.288
+ sPSO          -399.182         -103.004         2765.475  iso=     754.430
+        ---------------  ---------------  ---------------
+ Total          -17.887           42.368          152.943  iso=      59.141
+
+ Orientation: 
+  X          -0.6396683    0.3177619    0.6998941
+  Y           0.1878257    0.9475634   -0.2585441
+  Z           0.7453496    0.0339244    0.6658101
+
+ --------------
+ Nucleus   2C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          1290.152       -767.676       883.203
+          -953.842       1070.412      -528.706
+           104.182       -216.178        70.293
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+         -1188.366        757.179      -808.164
+           933.596      -1079.769       436.795
+           -44.053        154.716        20.314
+
+Total shielding tensor (ppm): 
+           101.785        -10.497        75.039
+           -20.246         -9.357       -91.911
+            60.129        -61.462        90.607
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           458.697          609.681         1362.479  iso=     810.286
+ sPSO          -453.105         -614.390        -1180.327  iso=    -749.274
+        ---------------  ---------------  ---------------
+ Total            5.593           -4.709          182.152  iso=      61.012
+
+ Orientation: 
+  X           0.4289232   -0.6784900    0.5963859
+  Y           0.9003924    0.3744071   -0.2216144
+  Z          -0.0729280    0.6320369    0.7714991
+
+ --------------
+ Nucleus   3C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           196.668        904.688     -1257.767
+           274.446       -759.020      1126.403
+          -142.032        303.914       140.115
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -131.958       -982.356      1307.180
+          -286.005        797.014     -1137.412
+           190.942       -336.327       -52.243
+
+Total shielding tensor (ppm): 
+            64.711        -77.668        49.413
+           -11.560         37.993       -11.009
+            48.910        -32.413        87.873
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           632.427          409.506        -1464.170  iso=    -140.745
+ sPSO          -623.239         -368.890         1604.943  iso=     204.271
+        ---------------  ---------------  ---------------
+ Total            9.188           40.616          140.773  iso=      63.526
+
+ Orientation: 
+  X           0.8417728   -0.0755812    0.5345147
+  Y           0.4219802    0.7096528   -0.5642035
+  Z          -0.3366767    0.7004858    0.6292602
+
+ --------------
+ Nucleus   4C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          1085.042       -477.958       330.741
+         -1170.948        321.424     -1333.986
+           397.971        259.715      1176.160
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+         -1045.456        452.483      -267.382
+          1135.761       -294.059      1323.844
+          -324.781       -280.954     -1138.253
+
+Total shielding tensor (ppm): 
+            39.586        -25.475        63.359
+           -35.187         27.365       -10.143
+            73.190        -21.239        37.907
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -185.260          802.104         1965.781  iso=     860.875
+ sPSO           197.716         -827.503        -1847.982  iso=    -825.923
+        ---------------  ---------------  ---------------
+ Total           12.457          -25.399          117.800  iso=      34.953
+
+ Orientation: 
+  X           0.3222623   -0.5926611    0.7381733
+  Y           0.9371387    0.0894671   -0.3372931
+  Z           0.1338583    0.8004677    0.5842375
+
+ --------------
+ Nucleus   5C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+            61.139        403.750       445.703
+          -379.900       -352.120      -822.136
+           448.741        223.426       671.216
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+            24.091       -410.582      -404.942
+           368.410        382.493       781.211
+          -395.625       -272.376      -614.803
+
+Total shielding tensor (ppm): 
+            85.230         -6.833        40.762
+           -11.490         30.373       -40.925
+            53.116        -48.950        56.412
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -250.443          -92.777          723.454  iso=     126.745
+ sPSO           241.758          141.485         -591.461  iso=     -69.406
+        ---------------  ---------------  ---------------
+ Total           -8.685           48.708          131.993  iso=      57.339
+
+ Orientation: 
+  X          -0.2636085    0.6374788    0.7239692
+  Y           0.6478147    0.6730802   -0.3567900
+  Z           0.7147354   -0.3749450    0.5903978
+
+ --------------
+ Nucleus   6C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           600.691       -921.151      -961.793
+          -760.745       1032.572      -746.805
+           413.088        -77.272      1479.403
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -487.431        953.569       961.529
+           800.240       -891.018       741.572
+          -421.270         64.332     -1368.398
+
+Total shielding tensor (ppm): 
+           113.260         32.418        -0.264
+            39.495        141.555        -5.233
+            -8.182        -12.940       111.005
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          1539.568         1289.519          283.579  iso=    1037.555
+ sPSO         -1450.913        -1180.088         -115.846  iso=    -915.616
+        ---------------  ---------------  ---------------
+ Total           88.655          109.431          167.733  iso=     121.940
+
+ Orientation: 
+  X           0.8112207    0.1497200   -0.5652477
+  Y          -0.5798422    0.0811145   -0.8106809
+  Z          -0.0755253    0.9853955    0.1526157
+
+ --------------
+ Nucleus   7C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -297.947       -495.668      -393.511
+          -719.315       -339.508      -561.430
+           947.360        783.506       961.082
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           454.902        480.155       400.200
+           716.985        500.440       550.054
+          -954.114       -795.522      -805.225
+
+Total shielding tensor (ppm): 
+           156.955        -15.513         6.689
+            -2.330        160.932       -11.376
+            -6.754        -12.015       155.857
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           104.370         -168.437          387.695  iso=     107.876
+ sPSO            39.308          325.035         -214.226  iso=      50.039
+        ---------------  ---------------  ---------------
+ Total          143.678          156.597          173.469  iso=     157.915
+
+ Orientation: 
+  X           0.4297679    0.8175620   -0.3832647
+  Y           0.6397541    0.0238295    0.7682102
+  Z           0.6371925   -0.5753473   -0.5127975
+
+ --------------
+ Nucleus   8C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           455.247         -5.784       371.972
+          -375.405        168.174      -529.391
+           184.332         69.333       447.295
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -297.806        -12.401      -367.051
+           360.841         -9.774       521.283
+          -180.236        -79.715      -280.797
+
+Total shielding tensor (ppm): 
+           157.441        -18.185         4.921
+           -14.564        158.400        -8.108
+             4.096        -10.382       166.498
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           129.584          142.060          799.071  iso=     356.905
+ sPSO            11.501           18.190         -618.067  iso=    -196.126
+        ---------------  ---------------  ---------------
+ Total          141.085          160.250          181.004  iso=     160.780
+
+ Orientation: 
+  X           0.6846775   -0.4930734    0.5367452
+  Y           0.7144739    0.3085332   -0.6279604
+  Z           0.1440269    0.8134408    0.5635338
+
+ --------------
+ Nucleus   9C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -352.330       -435.056      -316.267
+          -244.925       -198.044      -378.146
+           591.202        628.139       765.325
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           515.123        426.320       316.380
+           234.339        358.357       366.539
+          -584.663       -638.254      -596.625
+
+Total shielding tensor (ppm): 
+           162.794         -8.737         0.114
+           -10.586        160.313       -11.607
+             6.539        -10.115       168.700
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -254.444           95.779          373.616  iso=      71.651
+ sPSO           403.888           66.271         -193.304  iso=      92.285
+        ---------------  ---------------  ---------------
+ Total          149.444          162.050          180.313  iso=     163.936
+
+ Orientation: 
+  X           0.4851076   -0.7448251    0.4581551
+  Y           0.7976314    0.1621547   -0.5809389
+  Z           0.3584059    0.6472568    0.6727584
+
+ --------------
+ Nucleus  10C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+            12.745       -100.165       539.581
+           -81.066        215.367      -215.714
+           213.761         69.256        44.980
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           173.328         88.379      -535.345
+            70.856        -43.027       216.913
+          -216.494        -71.534       117.583
+
+Total shielding tensor (ppm): 
+           186.073        -11.786         4.236
+           -10.209        172.340         1.198
+            -2.733         -2.278       162.563
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO            22.992           85.161          164.938  iso=      91.030
+ sPSO           139.541           81.083           27.261  iso=      82.628
+        ---------------  ---------------  ---------------
+ Total          162.533          166.244          192.199  iso=     173.659
+
+ Orientation: 
+  X          -0.0226163    0.4871521   -0.8730243
+  Y           0.0363820    0.8730702    0.4862352
+  Z           0.9990820   -0.0207655   -0.0374692
+
+ --------------
+ Nucleus  11O :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          4200.333      -1659.837      4371.590
+           -42.514        613.382     -3658.978
+         -2554.047        927.237       606.071
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+         -3989.536       1610.646     -4339.860
+           -32.391       -443.050      3660.563
+          2572.799       -946.466      -360.176
+
+Total shielding tensor (ppm): 
+           210.798        -49.191        31.730
+           -74.905        170.332         1.585
+            18.752        -19.229       245.895
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          1013.225          357.901         4048.661  iso=    1806.596
+ sPSO          -888.175         -133.028        -3771.558  iso=   -1597.587
+        ---------------  ---------------  ---------------
+ Total          125.050          224.872          277.103  iso=     209.008
+
+ Orientation: 
+  X           0.5681785   -0.5106591    0.6452911
+  Y           0.8223320    0.3816090   -0.4220719
+  Z          -0.0307141    0.7704556    0.6367533
+
+ --------------
+ Nucleus  12C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           305.404       -617.387       884.401
+           569.051        830.990       202.365
+          -480.924        -67.612      -530.901
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -191.407        633.340      -903.203
+          -546.108       -706.257      -213.202
+           458.655         53.237       637.010
+
+Total shielding tensor (ppm): 
+           113.996         15.952       -18.801
+            22.943        124.732       -10.837
+           -22.269        -14.375       106.109
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO            59.272          352.327          193.893  iso=     201.831
+ sPSO            29.581         -247.455          -42.781  iso=     -86.885
+        ---------------  ---------------  ---------------
+ Total           88.853          104.872          151.112  iso=     114.946
+
+ Orientation: 
+  X           0.6724972    0.4187298   -0.6102564
+  Y          -0.1290902   -0.7455553   -0.6538218
+  Z           0.7287546   -0.5184715    0.4473300
+
+ --------------
+ Nucleus  13C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           579.686      -1175.988      -704.540
+         -1004.564       1333.730      -176.674
+           594.809       -135.825       892.602
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -439.945       1204.352       706.777
+          1029.633      -1211.944       173.470
+          -613.800        132.062      -775.293
+
+Total shielding tensor (ppm): 
+           139.741         28.364         2.238
+            25.069        121.786        -3.204
+           -18.991         -3.763       117.309
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          2103.159          824.194         -121.335  iso=     935.339
+ sPSO         -2000.878         -708.340          282.036  iso=    -809.061
+        ---------------  ---------------  ---------------
+ Total          102.280          115.854          160.701  iso=     126.279
+
+ Orientation: 
+  X           0.5915049    0.0327184   -0.8056373
+  Y          -0.7869951    0.2407689   -0.5680397
+  Z           0.1753871    0.9700308    0.1681652
+
+ --------------
+ Nucleus  14C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -248.595        563.721      -617.298
+          -295.413      -1407.125       584.094
+           629.710       1016.389       170.999
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           405.701       -551.724       619.479
+           293.540       1535.860      -573.671
+          -626.511      -1011.761        -1.566
+
+Total shielding tensor (ppm): 
+           157.106         11.997         2.181
+            -1.873        128.735        10.423
+             3.199          4.628       169.433
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO         -1618.658         -262.526          396.463  iso=    -494.907
+ sPSO          1745.392          419.398         -224.795  iso=     646.665
+        ---------------  ---------------  ---------------
+ Total          126.733          156.872          171.668  iso=     151.758
+
+ Orientation: 
+  X           0.1724609    0.9555607   -0.2390838
+  Y          -0.9730679    0.1275834   -0.1919932
+  Z           0.1529581   -0.2657561   -0.9518285
+
+ --------------
+ Nucleus  15N :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           101.276        243.550       181.541
+          1120.391      -1085.696       946.747
+          -775.293       1043.762      -615.701
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           112.453       -202.559      -184.368
+         -1056.586       1271.055      -946.810
+           777.521      -1048.608       864.487
+
+Total shielding tensor (ppm): 
+           213.730         40.991        -2.827
+            63.805        185.359        -0.063
+             2.229         -4.846       248.785
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO         -1275.959         -407.781           83.618  iso=    -533.374
+ sPSO          1421.285          656.035          170.676  iso=     749.332
+        ---------------  ---------------  ---------------
+ Total          145.326          248.254          254.294  iso=     215.958
+
+ Orientation: 
+  X           0.5843252   -0.2360613    0.7764272
+  Y          -0.8111096   -0.1394780    0.5680203
+  Z          -0.0257931   -0.9616761   -0.2729721
+
+ --------------
+ Nucleus  16C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           618.027        414.522        85.260
+           184.731       -344.257      -319.853
+          -422.540        213.915       449.215
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -450.277       -400.442       -95.031
+          -169.261        500.240       325.640
+           421.175       -211.929      -275.010
+
+Total shielding tensor (ppm): 
+           167.750         14.080        -9.771
+            15.470        155.983         5.788
+            -1.365          1.986       174.205
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -300.589          268.098          755.475  iso=     240.995
+ sPSO           445.190          -94.048         -576.188  iso=     -75.016
+        ---------------  ---------------  ---------------
+ Total          144.601          174.049          179.287  iso=     165.979
+
+ Orientation: 
+  X          -0.5615258    0.3549460    0.7474638
+  Y           0.8033031    0.4505135    0.3895404
+  Z          -0.1984767    0.8191770   -0.5381042
+
+ --------------
+ Nucleus  17C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          1324.198       -312.295       588.205
+          -690.401        783.527        61.154
+          -167.864       -264.158      -210.895
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+         -1200.899        323.101      -593.557
+           703.914       -682.485       -52.396
+           162.984        268.883       387.431
+
+Total shielding tensor (ppm): 
+           123.299         10.805        -5.352
+            13.513        101.043         8.758
+            -4.881          4.725       176.536
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          1261.081          873.431         -237.681  iso=     632.277
+ sPSO         -1166.218         -744.856          415.121  iso=    -498.651
+        ---------------  ---------------  ---------------
+ Total           94.863          128.575          177.440  iso=     133.626
+
+ Orientation: 
+  X          -0.4008891    0.9130201   -0.0753806
+  Y           0.9113685    0.4058298    0.0686266
+  Z          -0.0932492    0.0411878    0.9947905
+
+ --------------
+ Nucleus  18C :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+            69.227        177.272       823.185
+          -131.049       -127.671      -122.585
+           259.096        195.954      -210.093
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           105.560       -178.715      -790.078
+           113.871        256.903       120.984
+          -222.613       -189.841       360.693
+
+Total shielding tensor (ppm): 
+           174.787         -1.443        33.106
+           -17.178        129.232        -1.600
+            36.483          6.114       150.600
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -443.253         -302.762          477.478  iso=     -89.512
+ sPSO           563.211          437.386         -277.441  iso=     241.052
+        ---------------  ---------------  ---------------
+ Total          119.958          134.624          200.037  iso=     151.540
+
+ Orientation: 
+  X           0.4713869    0.3193406    0.8220802
+  Y           0.6326449   -0.7718816   -0.0629225
+  Z          -0.6144549   -0.5497457    0.5658841
+
+ --------------
+ Nucleus  19H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -862.165        375.832     -1245.893
+           713.240       -374.067       950.019
+           -26.353         86.281        50.673
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           883.197       -374.631      1243.611
+          -711.048        400.938      -947.412
+            23.777        -83.612       -28.863
+
+Total shielding tensor (ppm): 
+            21.032          1.201        -2.282
+             2.192         26.871         2.606
+            -2.576          2.669        21.810
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO         -1453.228          192.916           74.753  iso=    -395.186
+ sPSO          1471.165         -169.198          -46.696  iso=     418.424
+        ---------------  ---------------  ---------------
+ Total           17.937           23.718           28.058  iso=      23.238
+
+ Orientation: 
+  X           0.6811057   -0.7236921   -0.1111969
+  Y          -0.3295465   -0.1673828   -0.9291836
+  Z           0.6538304    0.6695168   -0.3524956
+
+ --------------
+ Nucleus  20H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -260.747        -61.694      -264.739
+           320.274        129.457       196.008
+           -86.228        -40.175        38.331
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           285.155         62.641       261.336
+          -318.144       -105.687      -194.237
+            82.903         41.605       -16.143
+
+Total shielding tensor (ppm): 
+            24.408          0.947        -3.402
+             2.129         23.771         1.771
+            -3.326          1.430        22.188
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -278.903          176.610            9.334  iso=     -30.986
+ sPSO           297.688         -151.908           17.546  iso=      54.442
+        ---------------  ---------------  ---------------
+ Total           18.785           24.702           26.879  iso=      23.456
+
+ Orientation: 
+  X           0.5433348    0.1406858   -0.8276441
+  Y          -0.4142506    0.9024086   -0.1185542
+  Z           0.7301943    0.4072667    0.5485892
+
+ --------------
+ Nucleus  21H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -535.154       -533.888      -135.003
+          -538.883        491.875      -473.878
+           822.149        -34.307       520.909
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           560.492        537.143       136.708
+           541.576       -464.154       474.454
+          -821.433         35.239      -491.238
+
+Total shielding tensor (ppm): 
+            25.338          3.255         1.705
+             2.693         27.721         0.575
+             0.717          0.932        29.671
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           182.315          232.316           62.999  iso=     159.210
+ sPSO          -159.043         -203.884          -31.973  iso=    -131.633
+        ---------------  ---------------  ---------------
+ Total           23.272           28.432           31.026  iso=      27.577
+
+ Orientation: 
+  X           0.8385204    0.3325606    0.4316098
+  Y          -0.5382706    0.6285065    0.5614663
+  Z          -0.0845479   -0.7031238    0.7060231
+
+ --------------
+ Nucleus  22H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           371.057         96.400       -32.119
+          -543.419        580.754      -421.518
+           242.179       -533.814       397.704
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -338.890        -95.638        31.098
+           543.655       -554.331       420.314
+          -241.934        533.152      -374.267
+
+Total shielding tensor (ppm): 
+            32.166          0.762        -1.021
+             0.236         26.423        -1.204
+             0.245         -0.662        23.438
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           159.854          867.679          321.981  iso=     449.838
+ sPSO          -136.689         -841.050         -289.748  iso=    -422.496
+        ---------------  ---------------  ---------------
+ Total           23.165           26.629           32.233  iso=      27.343
+
+ Orientation: 
+  X           0.0357435   -0.1127610   -0.9929790
+  Y           0.2777244    0.9555957   -0.0985187
+  Z           0.9599956   -0.2722531    0.0654728
+
+ --------------
+ Nucleus  23H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           -65.802        -28.850       236.980
+          -444.523        114.537       133.347
+           435.380        -50.831      -237.843
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+            97.296         31.841      -237.268
+           447.664        -84.395      -136.857
+          -436.652         47.440       264.966
+
+Total shielding tensor (ppm): 
+            31.493          2.991        -0.288
+             3.141         30.141        -3.510
+            -1.272         -3.391        27.123
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -112.867          313.995         -390.237  iso=     -63.036
+ sPSO           137.547         -284.935          425.254  iso=      92.622
+        ---------------  ---------------  ---------------
+ Total           24.680           29.060           35.017  iso=      29.586
+
+ Orientation: 
+  X          -0.1842469   -0.7277300   -0.6606528
+  Y           0.5965826    0.4513784   -0.6635862
+  Z           0.7811160   -0.5163977    0.3509860
+
+ --------------
+ Nucleus  24H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+            23.433        422.543      -310.231
+           -43.913       -143.447      -593.664
+            50.163       -131.970       735.055
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+             3.549       -425.525       309.491
+            41.594        173.783       593.894
+           -52.463        133.169      -702.010
+
+Total shielding tensor (ppm): 
+            26.981         -2.982        -0.739
+            -2.319         30.335         0.230
+            -2.300          1.199        33.045
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO            75.654          276.098          263.289  iso=     205.013
+ sPSO           -50.263         -245.124         -229.292  iso=    -174.893
+        ---------------  ---------------  ---------------
+ Total           25.390           30.974           33.997  iso=      30.120
+
+ Orientation: 
+  X           0.8818444   -0.3191422   -0.3471292
+  Y           0.4499622    0.7896723    0.4170752
+  Z           0.1410120   -0.5239904    0.8399700
+
+ --------------
+ Nucleus  25H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           -52.179         -4.503      -114.364
+          -405.449       -377.131      -477.481
+           404.590        344.824       497.218
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+            83.616          3.230       115.362
+           407.125        409.784       472.730
+          -405.289       -350.755      -468.627
+
+Total shielding tensor (ppm): 
+            31.437         -1.273         0.998
+             1.677         32.653        -4.751
+            -0.699         -5.931        28.591
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           160.238          -29.501          -62.829  iso=      22.636
+ sPSO          -135.338           60.949           99.163  iso=       8.258
+        ---------------  ---------------  ---------------
+ Total           24.900           31.447           36.334  iso=      30.894
+
+ Orientation: 
+  X          -0.0361510   -0.9984931   -0.0412866
+  Y           0.5601894    0.0139651   -0.8282468
+  Z           0.8275753   -0.0530703    0.5588404
+
+ --------------
+ Nucleus  26H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -183.695       -319.090       368.860
+          -508.726       -140.331      -358.671
+           563.576        353.175       100.593
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           211.109        316.360      -368.789
+           506.600        170.968       360.102
+          -562.884       -352.052       -67.698
+
+Total shielding tensor (ppm): 
+            27.414         -2.730         0.071
+            -2.126         30.638         1.431
+             0.692          1.123        32.895
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -626.883          421.527          -18.076  iso=     -74.477
+ sPSO           652.864         -390.125           51.640  iso=     104.793
+        ---------------  ---------------  ---------------
+ Total           25.981           31.403           33.564  iso=      30.316
+
+ Orientation: 
+  X           0.8639577   -0.4853617   -0.1341682
+  Y           0.4834106    0.7247772    0.4909300
+  Z          -0.1410366   -0.4890011    0.8608058
+
+ --------------
+ Nucleus  27H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -467.346        290.246       506.623
+          -183.723       -131.680      -413.326
+           484.533        -58.228        33.999
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           498.959       -288.187      -506.969
+           185.557        163.552       410.190
+          -485.721         54.422        -6.820
+
+Total shielding tensor (ppm): 
+            31.614          2.059        -0.346
+             1.835         31.871        -3.136
+            -1.188         -3.806        27.179
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -244.870         -100.513         -219.644  iso=    -188.342
+ sPSO           270.197          130.856          254.638  iso=     218.564
+        ---------------  ---------------  ---------------
+ Total           25.327           30.343           34.995  iso=      30.221
+
+ Orientation: 
+  X          -0.0482235   -0.8492244   -0.5258255
+  Y           0.4728485    0.4443023   -0.7609269
+  Z           0.8798231   -0.2853304    0.3801287
+
+ --------------
+ Nucleus  28H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           244.011        258.106      -151.050
+          -139.258       -398.461      -128.591
+           -25.414        185.464       247.669
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -214.730       -261.263       151.407
+           137.097        427.620       129.998
+            25.361       -184.037      -212.759
+
+Total shielding tensor (ppm): 
+            29.281         -3.157         0.357
+            -2.160         29.159         1.407
+            -0.053          1.426        34.910
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           -18.201         -118.748          230.168  iso=      31.073
+ sPSO            44.612          150.405         -194.886  iso=       0.044
+        ---------------  ---------------  ---------------
+ Total           26.411           31.656           35.282  iso=      31.117
+
+ Orientation: 
+  X           0.6839246    0.7236170   -0.0928742
+  Y           0.7178077   -0.6446884    0.2629240
+  Z          -0.1303813    0.2464860    0.9603361
+
+ --------------
+ Nucleus  29H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           -54.222       -203.268       382.491
+          -393.130       -463.572        70.505
+           375.242        532.930      -270.270
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+            82.974        199.916      -383.992
+           390.793        495.818       -66.816
+          -375.161       -529.711       301.236
+
+Total shielding tensor (ppm): 
+            28.752         -3.352        -1.501
+            -2.337         32.246         3.689
+             0.081          3.219        30.966
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -819.524          123.188          -91.727  iso=    -262.688
+ sPSO           846.255          -94.049          127.821  iso=     293.342
+        ---------------  ---------------  ---------------
+ Total           26.732           29.139           36.094  iso=      30.655
+
+ Orientation: 
+  X           0.7102569   -0.6198954   -0.3335638
+  Y           0.5945308    0.2745242    0.7557576
+  Z          -0.3769193   -0.7350960    0.5635296
+
+ --------------
+ Nucleus  30H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -180.199         29.245       281.048
+           141.927        299.515        27.359
+            25.364       -243.913      -175.937
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           210.088        -33.456      -278.275
+          -144.727       -268.182       -31.760
+           -23.633        239.480       207.476
+
+Total shielding tensor (ppm): 
+            29.889         -4.211         2.772
+            -2.800         31.333        -4.401
+             1.731         -4.433        31.539
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           146.213         -350.377          147.542  iso=     -18.874
+ sPSO          -119.726          378.726         -109.618  iso=      49.794
+        ---------------  ---------------  ---------------
+ Total           26.487           28.349           37.924  iso=      30.920
+
+ Orientation: 
+  X           0.4858861   -0.7538253    0.4423372
+  Y           0.7491830    0.0985521   -0.6549903
+  Z           0.4501549    0.6496422    0.6126382
+
+ --------------
+ Nucleus  31H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -166.505        -26.508        66.151
+          -141.273       -199.370      -758.179
+           252.410        207.324       593.308
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           202.369         27.891       -66.280
+           142.420        230.225       756.466
+          -252.170       -208.700      -564.631
+
+Total shielding tensor (ppm): 
+            35.864          1.383        -0.128
+             1.147         30.855        -1.713
+             0.240         -1.376        28.676
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           157.259          284.741         -214.567  iso=      75.811
+ sPSO          -129.435         -253.347          250.745  iso=     -44.012
+        ---------------  ---------------  ---------------
+ Total           27.824           31.394           36.178  iso=      31.799
+
+ Orientation: 
+  X          -0.0799377   -0.2353651   -0.9686141
+  Y           0.4816426    0.8416396   -0.2442604
+  Z           0.8727144   -0.4860514    0.0460831
+
+ --------------
+ Nucleus  32H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+            94.783       -642.449       455.387
+          -193.563        244.423       146.477
+           139.841        259.699      -387.793
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           -63.704        645.637      -458.802
+           195.657       -220.965      -143.617
+          -141.537       -258.201       416.305
+
+Total shielding tensor (ppm): 
+            31.079          3.188        -3.415
+             2.094         23.458         2.861
+            -1.696          1.498        28.512
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           340.903            0.762         -390.251  iso=     -16.196
+ sPSO          -319.459           28.032          423.062  iso=      43.879
+        ---------------  ---------------  ---------------
+ Total           21.444           28.794           32.811  iso=      27.683
+
+ Orientation: 
+  X          -0.3515267    0.3409062    0.8719013
+  Y           0.8603547    0.4848113    0.1573142
+  Z          -0.3690782    0.8054446   -0.4637244
+
+ --------------
+ Nucleus  33H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           426.090       -478.785       262.811
+            57.727        354.920      -304.542
+          -310.484         39.442       106.948
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -398.729        479.514      -264.516
+           -57.562       -324.880       302.749
+           306.282        -41.120       -78.886
+
+Total shielding tensor (ppm): 
+            27.360          0.729        -1.705
+             0.166         30.040        -1.792
+            -4.202         -1.678        28.063
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           164.443          453.986          269.529  iso=     295.986
+ sPSO          -139.836         -425.155         -237.504  iso=    -267.498
+        ---------------  ---------------  ---------------
+ Total           24.607           28.831           32.025  iso=      28.488
+
+ Orientation: 
+  X           0.6926000    0.5508473    0.4656957
+  Y           0.1658688   -0.7499375    0.6403759
+  Z           0.7019920   -0.3662799   -0.6107751
+
+ --------------
+ Nucleus  34H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -130.961       -632.733      -260.082
+           470.323        731.584       107.247
+          -299.029       -172.569       119.808
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           157.181        633.458       258.453
+          -470.409       -700.773      -110.940
+           299.470        170.826       -90.892
+
+Total shielding tensor (ppm): 
+            26.220          0.726        -1.629
+            -0.086         30.811        -3.693
+             0.441         -1.743        28.916
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -266.305          431.007          555.729  iso=     240.144
+ sPSO           292.376         -403.926         -522.935  iso=    -211.495
+        ---------------  ---------------  ---------------
+ Total           26.071           27.082           32.794  iso=      28.649
+
+ Orientation: 
+  X           0.9559947   -0.2830286   -0.0772585
+  Y           0.1104294    0.5911045   -0.7989999
+  Z           0.2718077    0.7553081    0.5963474
+
+ --------------
+ Nucleus  35H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           657.061        371.138      -193.337
+           -45.840       -227.688      -141.855
+          -386.221        -48.479       290.271
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -624.097       -374.812       193.774
+            42.984        255.438       141.203
+           385.965         47.205      -260.158
+
+Total shielding tensor (ppm): 
+            32.963         -3.674         0.437
+            -2.856         27.750        -0.652
+            -0.256         -1.274        30.113
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           -14.912          438.225          296.330  iso=     239.881
+ sPSO            40.923         -408.001         -261.739  iso=    -209.606
+        ---------------  ---------------  ---------------
+ Total           26.011           30.225           34.591  iso=      30.275
+
+ Orientation: 
+  X           0.4188502   -0.1951761   -0.8868319
+  Y           0.8841286   -0.1350601    0.4472978
+  Z           0.2070775    0.9714242   -0.1159908
+
+ --------------
+ Nucleus  36H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -107.135        149.969      -393.366
+          -199.693       -311.816       397.417
+           290.070        193.245       -43.526
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           137.194       -144.645       392.766
+           204.111        342.619      -397.152
+          -290.869       -192.338        73.889
+
+Total shielding tensor (ppm): 
+            30.060          5.324        -0.600
+             4.419         30.803         0.265
+            -0.799          0.907        30.363
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -256.727           41.845         -247.594  iso=    -154.159
+ sPSO           282.107          -11.315          282.911  iso=     184.567
+        ---------------  ---------------  ---------------
+ Total           25.380           30.529           35.317  iso=      30.409
+
+ Orientation: 
+  X          -0.7267658   -0.1287450   -0.6747120
+  Y           0.6615546    0.1330991   -0.7379906
+  Z          -0.1848162    0.9827051    0.0115601
+
+ --------------
+ Nucleus  37H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           426.310        337.022        74.060
+           157.991       -628.879      -249.331
+          -412.266        328.229       201.789
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -398.704       -336.128       -72.149
+          -157.601        655.414       247.461
+           414.701       -330.143      -164.698
+
+Total shielding tensor (ppm): 
+            27.606          0.895         1.911
+             0.390         26.535        -1.869
+             2.435         -1.914        37.091
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -453.339          352.896           99.663  iso=      -0.260
+ sPSO           478.937         -325.089          -61.836  iso=      30.671
+        ---------------  ---------------  ---------------
+ Total           25.598           27.808           37.827  iso=      30.411
+
+ Orientation: 
+  X          -0.5185545    0.8310988    0.2009378
+  Y           0.8219120    0.5492860   -0.1508166
+  Z           0.2357158   -0.0869466    0.9679248
+
+ --------------
+ Nucleus  38H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           284.353         41.418      -209.490
+            92.564        -47.788       265.878
+          -264.613         38.090       -57.295
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -254.992        -43.579       207.020
+           -95.149         80.548      -261.640
+           262.816        -33.974        85.938
+
+Total shielding tensor (ppm): 
+            29.361         -2.161        -2.470
+            -2.584         32.760         4.238
+            -1.797          4.116        28.643
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -263.811          269.697          173.385  iso=      59.757
+ sPSO           289.726         -241.555         -136.678  iso=     -29.502
+        ---------------  ---------------  ---------------
+ Total           25.915           28.142           36.707  iso=      30.255
+
+ Orientation: 
+  X          -0.2328907    0.8889282   -0.3944219
+  Y           0.4487995    0.4580435    0.7673169
+  Z          -0.8627520   -0.0016846    0.5056245
+
+ --------------
+ Nucleus  39H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           483.029       -472.685       490.714
+          -186.628        596.717       -73.804
+          -157.333       -172.985      -252.248
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -450.444        474.302      -492.517
+           188.238       -571.287        73.901
+           153.146        174.139       282.874
+
+Total shielding tensor (ppm): 
+            32.585          1.616        -1.803
+             1.610         25.431         0.098
+            -4.187          1.155        30.626
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           784.211          -26.003           69.289  iso=     275.833
+ sPSO          -759.440           55.022          -34.439  iso=    -246.286
+        ---------------  ---------------  ---------------
+ Total           24.771           29.020           34.850  iso=      29.547
+
+ Orientation: 
+  X          -0.2786683   -0.4847337   -0.8290821
+  Y           0.9250794   -0.3674071   -0.0961252
+  Z          -0.2580155   -0.7937539    0.5508019
+
+ --------------
+ Nucleus  40H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+           625.908        -41.731       406.540
+          -289.502        108.080      -112.347
+          -168.799        -45.519      -159.890
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+          -602.039         43.148      -407.505
+           291.069        -77.346       109.646
+           167.886         40.928       190.663
+
+Total shielding tensor (ppm): 
+            23.869          1.417        -0.965
+             1.567         30.734        -2.701
+            -0.914         -4.591        30.773
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           675.888         -111.589            9.800  iso=     191.366
+ sPSO          -652.335          138.741           24.872  iso=    -162.907
+        ---------------  ---------------  ---------------
+ Total           23.553           27.151           34.672  iso=      28.459
+
+ Orientation: 
+  X           0.9815622    0.1082261   -0.1575525
+  Y          -0.1888789    0.6756761   -0.7125915
+  Z           0.0293335    0.7292112    0.6836597
+
+ --------------
+ Nucleus  41H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -225.457        -89.273       411.051
+           -19.731        -41.492        73.107
+           199.724        118.424      -303.449
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           255.403         89.662      -408.256
+            20.808         66.329       -71.015
+          -198.260       -116.469       337.223
+
+Total shielding tensor (ppm): 
+            29.946          0.389         2.795
+             1.077         24.837         2.092
+             1.465          1.954        33.773
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           -79.186         -448.270          -42.942  iso=    -190.133
+ sPSO           103.573          477.272           78.110  iso=     219.652
+        ---------------  ---------------  ---------------
+ Total           24.387           29.001           35.168  iso=      29.519
+
+ Orientation: 
+  X           0.0444189    0.9213814    0.3861130
+  Y          -0.9791635   -0.0365087    0.1997648
+  Z           0.1981561   -0.3869410    0.9005614
+
+ --------------
+ Nucleus  42H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+            57.530       -178.433       341.292
+           -85.167       -114.161       158.330
+            67.512        257.198      -352.155
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           -25.126        183.517      -339.390
+            88.351        144.047      -158.475
+           -63.651       -256.220       378.959
+
+Total shielding tensor (ppm): 
+            32.404          5.085         1.902
+             3.185         29.886        -0.145
+             3.861          0.978        26.804
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -201.009         -210.072            2.295  iso=    -136.262
+ sPSO           226.088          237.908           33.884  iso=     165.960
+        ---------------  ---------------  ---------------
+ Total           25.079           27.836           36.179  iso=      29.698
+
+ Orientation: 
+  X          -0.5089459    0.3340707    0.7933289
+  Y           0.3776112   -0.7415628    0.5545217
+  Z           0.7735527    0.5817915    0.2512665
+
+ --------------
+ Nucleus  43H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -116.735       -196.524       551.339
+           -63.754        -85.783      -221.624
+           160.758        234.365      -163.577
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           150.157        192.321      -549.843
+            61.713        113.992       221.664
+          -158.060       -234.791       191.180
+
+Total shielding tensor (ppm): 
+            33.423         -4.203         1.496
+            -2.041         28.209         0.040
+             2.698         -0.426        27.603
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO          -403.296          -90.189          127.390  iso=    -122.032
+ sPSO           429.505          117.827          -92.003  iso=     151.776
+        ---------------  ---------------  ---------------
+ Total           26.208           27.638           35.388  iso=      29.745
+
+ Orientation: 
+  X           0.4628368    0.0924714    0.8816071
+  Y           0.6479860    0.6433656   -0.4076699
+  Z          -0.6048935    0.7599537    0.2378531
+
+ --------------
+ Nucleus  44H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+            24.301       -467.356       317.669
+          -419.715        102.101      -715.490
+           362.238        250.725       428.106
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+             0.322        470.117      -320.785
+           422.261        -78.253       712.174
+          -367.036       -253.236      -402.661
+
+Total shielding tensor (ppm): 
+            24.623          2.760        -3.116
+             2.546         23.848        -3.316
+            -4.798         -2.510        25.446
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO           557.648          158.512         -161.652  iso=     184.836
+ sPSO          -536.591         -136.793          192.792  iso=    -160.197
+        ---------------  ---------------  ---------------
+ Total           21.057           21.719           31.140  iso=      24.639
+
+ Orientation: 
+  X           0.7378415    0.3104544   -0.5993396
+  Y          -0.0112115   -0.8821852   -0.4707691
+  Z           0.6748809   -0.3540724    0.6474322
+
+ --------------
+ Nucleus  45H :
+ --------------
+
+Diamagnetic contribution to the shielding tensor (ppm) : 
+          -530.609        148.419      -723.166
+          1132.482       -722.604      1051.753
+          -578.580        562.593      -388.305
+
+Paramagnetic contribution to the shielding tensor (ppm): 
+           554.752       -150.408       719.595
+         -1133.485        747.589     -1048.907
+           574.506       -560.015       413.517
+
+Total shielding tensor (ppm): 
+            24.143         -1.989        -3.570
+            -1.002         24.985         2.846
+            -4.074          2.578        25.212
+
+
+ Diagonalized sT*s matrix:
+ 
+ sDSO         -1516.019         -284.872          159.373  iso=    -547.173
+ sPSO          1536.702          308.247         -129.091  iso=     571.953
+        ---------------  ---------------  ---------------
+ Total           20.683           23.375           30.282  iso=      24.780
+
+ Orientation: 
+  X          -0.6787243    0.4965314   -0.5411006
+  Y           0.2125372    0.8380755    0.5024513
+  Z          -0.7029660   -0.2260220    0.6743537
+
+
+
+--------------------------------
+CHEMICAL SHIELDING SUMMARY (ppm)
+--------------------------------
+
+
+  Nucleus  Element    Isotropic     Anisotropy
+  -------  -------  ------------   ------------
+      0       N           47.717        271.791 
+      1       C           59.141        140.703 
+      2       C           61.012        181.710 
+      3       C           63.526        115.871 
+      4       C           34.953        124.271 
+      5       C           57.339        111.982 
+      6       C          121.940         68.690 
+      7       C          157.915         23.331 
+      8       C          160.780         30.337 
+      9       C          163.936         24.565 
+     10       C          173.659         27.811 
+     11       O          209.008        102.142 
+     12       C          114.946         54.250 
+     13       C          126.279         51.634 
+     14       C          151.758         29.865 
+     15       N          215.958         57.504 
+     16       C          165.979         19.961 
+     17       C          133.626         65.721 
+     18       C          151.540         72.746 
+     19       H           23.238          7.230 
+     20       H           23.456          5.136 
+     21       H           27.577          5.174 
+     22       H           27.343          7.336 
+     23       H           29.586          8.147 
+     24       H           30.120          5.815 
+     25       H           30.894          8.160 
+     26       H           30.316          4.872 
+     27       H           30.221          7.160 
+     28       H           31.117          6.248 
+     29       H           30.655          8.158 
+     30       H           30.920         10.506 
+     31       H           31.799          6.569 
+     32       H           27.683          7.692 
+     33       H           28.488          5.306 
+     34       H           28.649          6.218 
+     35       H           30.275          6.473 
+     36       H           30.409          7.362 
+     37       H           30.411         11.124 
+     38       H           30.255          9.679 
+     39       H           29.547          7.955 
+     40       H           28.459          9.320 
+     41       H           29.519          8.474 
+     42       H           29.698          9.721 
+     43       H           29.745          8.465 
+     44       H           24.639          9.752 
+     45       H           24.780          8.253 
+
+
+NMR shielding tensor and spin rotation calculation done in   5.9 sec 
+
+Maximum memory used throughout the entire PROP-calculation: 39.9 MB
+
+--------------------------------
+SUGGESTED CITATIONS FOR THIS RUN
+--------------------------------
+
+Below you find a list of papers that are relevant to this ORCA run
+We neither can nor want to force you to cite these papers, but we appreciate if you do
+You receive ORCA, which is the product of decades of hard work by many enthusiastic individuals, for free
+The only thing we kindly ask in return is that you cite our papers,
+We deeply appreciate it, if you show your appreciation for ORCA by not just citing the generic ORCA reference.
+
+Please note that relegating all ORCA citations to the supporting information does *not* help us.
+SI sections are not indexed - citations you put there will not count into any citation statistics
+But we need these citations in order to attract the funding resources that allow us to do what we are doing
+
+Therefore, if you are a happy ORCA user, please consider citing a few of the papers listed below in the main body of your paper
+
+In addition to the list printed below, the program has created the file c5_nmr.bibtex that contains the list in bibtex format
+You can import this file easily into all common literature databanks and citation aid programs
+
+It goes without saying that in many instances, there are alternative algorithms to achieve similar
+results as the ones you have gotten from ORCA. It is, of course, also the case that in some instances
+ORCA just re-implements algorithms worked out by others. We are fully aware of that and we are also
+fully appreciative of our colleagues work. Hence this citation list should not be read as indicating
+that the listed papers, which are focused on our own work, are the only ones worth citing. It simply
+meant to make it easier for users to cite ORCA specific papers. It is not a substitute for doing your
+own literature research and citing the relevant literature in a scientifically appropriate manner.
+
+List of essential papers. We consider these as the minimum necessary citations
+
+  1. Neese, F.
+     Software update: the ORCA program system, version 6.0
+     WIRES Comput. Molec. Sci. 2025 15(1), e70019
+     doi.org/10.1002/wcms.70019
+
+List of papers to cite with high priority. The work reported in these papers was absolutely
+necessary for this run to complete.
+Our perspective: the developers of density functionals and basis sets usually get cited in chemistry papers
+Good! But without the algorithms to do something with them, the functionals or basis sets would not do anything.
+Hence, in our opinion, the algorithm design and method developments papers are equally worthy of getting cited
+
+  1. Neese, F.
+     An improvement of the resolution of the identity approximation for the formation of the Coulomb matrix
+     J. Comp. Chem. 2003 24(14), 1740-1747
+     doi.org/10.1002/jcc.10318
+  2. Neese, F.; Wennmohs, F.; Hansen, A.; Becker, U.
+     Efficient, approximate and parallel Hartree-Fock and hybrid DFT calculations. A 'chain-of-spheres' algorithm for the Hartree-Fock exchange
+     Chem. Phys. 2009 356(1-3), 98-109
+     doi.org/10.1016/j.chemphys.2008.10.036
+  3. Stoychev, G.L.; Auer, A.A.; Izsak, R.; Neese, F.
+     Self-Consistent Field Calculation of Nuclear Magnetic Resonance Chemical Shielding Constants Using Gauge-Including Atomic Orbitals and Approximate Two-Electron Integrals
+     J. Chem. Theory Comput. 2018 14(2), 619-637
+     doi.org/10.1021/acs.jctc.7b01006
+  4. Garcia-Rates, M.; Neese, F.
+     Effect of the Solute Cavity on the Solvation Energy and its Derivatives within the Framework of the Gaussian Charge Scheme
+     J. Comput. Chem. 2020 41 , 922-939
+     doi.org/10.1002/jcc.26139
+  5. Helmich-Paris, B.; de Souza, B.; Neese, F.; Izsák, R.
+     An improved chain of spheres for exchange algorithm
+     J. Chem. Phys. 2021 155(10), 104109
+     doi.org/10.1063/5.0058766
+  6. Neese, F.
+     The SHARK Integral Generation and Digestion System
+     J. Comp. Chem. 2022 44(3), 381
+     doi.org/10.1002/jcc.26942
+
+List of suggested additional citations. These are papers that are important in the 'surrounding' of 
+of this run, or papers that preceded the highly important papers. If you like your results we are grateful for a citation.
+
+  1. Izsak, R.; Neese, F.
+     An overlap fitted chain of spheres exchange method
+     J. Chem. Phys. 2011 135 , 144105
+     doi.org/10.1063/1.3646921
+  2. Izsak, R.; Hansen, A.; Neese, F.
+     The resolution of identity and chain of spheres approximations for the LPNO-CCSD singles Fock term
+     Molec. Phys. 2012 110 , 2413-2417
+     doi.org/10.1080/00268976.2012.687466
+  3. Neese, F.
+     The ORCA program system
+     WIRES Comput. Molec. Sci. 2012 2(1), 73-78
+     doi.org/10.1002/wcms.81
+  4. Izsak, R.; Neese, F.; Klopper, W.
+     Robust fitting techniques in the chain of spheres approximation to the Fock exchange: The role of the complementary space
+     J. Chem. Phys. 2013 139 , 
+     doi.org/10.1063/1.4819264
+  5. Neese, F.
+     Software update: the ORCA program system, version 4.0
+     WIRES Comput. Molec. Sci. 2018 8(1), 1-6
+     doi.org/10.1002/wcms.1327
+  6. Neese, F.; Wennmohs, F.; Becker, U.; Riplinger, C.
+     The ORCA quantum chemistry program package
+     J. Chem. Phys. 2020 152(22), 224108
+     doi.org/10.1063/5.0004608
+  7. Neese, F.
+     Software update: The ORCA program system—Version 5.0
+     WIRES Comput. Molec. Sci. 2022 12(1), e1606
+     doi.org/10.1002/wcms.1606
+
+List of optional additional citations
+
+  1. Neese, F.
+     Approximate second-order SCF convergence for spin unrestricted wavefunctions
+     Chem. Phys. Lett. 2000 325(1-3), 93-98
+     doi.org/10.1016/s0009-2614(00)00662-x
+
+Timings for individual modules:
+
+Sum of individual times          ...      501.487 sec (=   8.358 min)
+Startup calculation              ...        6.708 sec (=   0.112 min)   1.3 %
+SCF iterations                   ...      308.398 sec (=   5.140 min)  61.5 %
+Property integrals               ...      126.842 sec (=   2.114 min)  25.3 %
+SCF Response                     ...       53.530 sec (=   0.892 min)  10.7 %
+Property calculations            ...        6.009 sec (=   0.100 min)   1.2 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 8 minutes 22 seconds 1 msec
